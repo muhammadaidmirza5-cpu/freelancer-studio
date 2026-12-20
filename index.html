@@ -156,7 +156,7 @@ canvas.art{width:100%;border-radius:14px;border:1px solid var(--line);background
 <body>
 
 <!-- ================= VIDEO EDITOR (opens first, full screen) ================= -->
-<section class="view active" id="view-editor">
+<section class="view" id="view-editor">
   <div class="topbar">
     <div class="logo"><span class="logoMark">▶</span>Freelancer&nbsp;Studio</div>
     <input class="projName" id="projName" value="My Project" aria-label="Project name"/>
@@ -169,6 +169,16 @@ canvas.art{width:100%;border-radius:14px;border:1px solid var(--line);background
     <button class="topBtn" id="homeBtn">⌂ Dashboard</button>
     <button class="exportBtn" id="exportBtn">Export</button>
   </div>
+
+  <nav aria-label="All tools" style="display:flex;gap:8px;flex-wrap:wrap;padding:8px 12px;background:#0e1016;border-bottom:1px solid var(--line)">
+    <button class="topBtn" data-go="home">⌂ Dashboard</button>
+    <button class="topBtn" data-go="editor">🎬 Video Editor</button>
+    <button class="topBtn" data-go="design">🎨 Design Editor</button>
+    <button class="topBtn" data-go="chat">💬 AI Chat</button>
+    <button class="topBtn" data-go="image">🖼 AI Image</button>
+    <button class="topBtn" data-go="videomaker">🎥 AI Video Maker</button>
+    <button class="topBtn" data-go="tools">🧾 Client Tools</button>
+  </nav>
 
   <div class="work">
     <nav class="rail" id="rail"></nav>
@@ -212,7 +222,7 @@ canvas.art{width:100%;border-radius:14px;border:1px solid var(--line);background
 </section>
 
 <!-- ================= DASHBOARD ================= -->
-<section class="view" id="view-home">
+<section class="view active" id="view-home">
  <div class="page"><div class="wrap">
   <div class="hero">
     <div class="logo"><span class="logoMark">▶</span>Freelancer Studio</div>
@@ -225,7 +235,7 @@ canvas.art{width:100%;border-radius:14px;border:1px solid var(--line);background
     <div class="stat"><b id="statTasks">0</b><span>Open Tasks</span></div>
   </div>
   <div class="toolGrid" id="toolGrid"></div>
-  <p style="color:var(--mut);font-size:13px;margin-top:26px">Tip: the studio opens straight into the full-screen video editor. Use the Dashboard button in the editor to come back here any time.</p>
+  <p style="color:var(--mut);font-size:13px;margin-top:26px">All tools are together here. Tap any tool to open it, and use the Dashboard button to come back.</p>
  </div></div>
 </section>
 
