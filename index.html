@@ -1,0 +1,1129 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"/>
+<meta name="color-scheme" content="dark"/>
+<link rel="icon" href="data:,"/>
+<title>Freelancer Studio — Free Video Editor, Design & AI Tools for Freelancers</title>
+<meta name="description" content="Freelancer Studio is a free all-in-one workspace for freelancers: professional video editor with templates, filters and auto captions, design editor, AI chat, AI image and AI video tools, invoice maker and client tools."/>
+<meta property="og:title" content="Freelancer Studio"/>
+<meta property="og:description" content="Free all-in-one freelancing tools: video editor, design editor, AI tools and client tools in one website."/>
+<meta property="og:type" content="website"/>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800;900&family=Sora:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}html,body{margin:0;height:100%}body{font-family:Manrope,system-ui,sans-serif;background:#0b0c10;color:#f2f4f8;overflow:hidden}
+button,input,select,textarea{font:inherit}button{cursor:pointer;border:0;color:inherit;background:none;min-height:36px}
+::-webkit-scrollbar{width:8px;height:8px}::-webkit-scrollbar-thumb{background:#343945;border-radius:99px}
+:root{--bg:#0b0c10;--panel:#14161d;--panel2:#1b1e27;--line:#262b38;--mut:#98a2b3;--acc:#00d9c5;--acc2:#7c5cff;--pink:#ff4d7e;--amber:#ffb020}
+.view{display:none;height:100dvh}.view.active{display:flex;flex-direction:column}
+/* ===== EDITOR ===== */
+.topbar{height:54px;flex:none;display:flex;align-items:center;gap:10px;padding:0 12px;background:#101218;border-bottom:1px solid var(--line);z-index:30}
+.logo{display:flex;align-items:center;gap:9px;font-family:Sora;font-weight:800;letter-spacing:-.02em;white-space:nowrap}
+.logoMark{width:30px;height:30px;border-radius:9px;background:linear-gradient(135deg,var(--acc),var(--acc2));display:grid;place-items:center;font-size:16px;color:#04110f}
+.projName{background:transparent;border:1px solid transparent;color:#dbe2ef;border-radius:8px;padding:6px 8px;width:150px;font-weight:700}
+.projName:hover,.projName:focus{border-color:var(--line);background:var(--panel2);outline:none}
+.topSpacer{flex:1}.topBtn{padding:7px 12px;border-radius:9px;background:var(--panel2);border:1px solid var(--line);font-weight:700;font-size:13px}
+.topBtn:hover{border-color:#3a4256}.exportBtn{background:var(--acc);color:#03211d;padding:8px 20px;border-radius:9px;font-weight:900}
+.ratioSel{background:var(--panel2);color:#fff;border:1px solid var(--line);border-radius:9px;padding:7px}
+.work{flex:1;display:flex;min-height:0}
+.rail{width:76px;flex:none;background:#101218;border-right:1px solid var(--line);display:flex;flex-direction:column;overflow-y:auto;padding:6px 4px;gap:2px}
+.rail button{display:flex;flex-direction:column;align-items:center;gap:3px;padding:9px 2px;border-radius:10px;font-size:10.5px;font-weight:700;color:var(--mut)}
+.rail button span{font-size:19px;line-height:1}.rail button:hover{background:var(--panel2);color:#fff}
+.rail button.on{background:#12312e;color:var(--acc)}
+.panel{width:300px;flex:none;background:var(--panel);border-right:1px solid var(--line);overflow-y:auto;padding:14px}
+.panel h3{margin:0 0 4px;font-size:16px}.panel .sub{color:var(--mut);font-size:12.5px;margin:0 0 14px;line-height:1.45}
+.panel h4{margin:18px 0 8px;font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:var(--mut)}
+.uploadBox{border:1.5px dashed #39415a;border-radius:14px;padding:22px 14px;text-align:center;background:#171a23;cursor:pointer}
+.uploadBox:hover{border-color:var(--acc)}.uploadBox b{display:block;margin:6px 0 3px}.uploadBox small{color:var(--mut)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;background:var(--acc);color:#03211d;font-weight:800;border-radius:10px;padding:9px 14px;font-size:13.5px}
+.btn.ghost{background:var(--panel2);color:#fff;border:1px solid var(--line)}.btn.block{width:100%}.btn.pink{background:var(--pink);color:#fff}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:9px}.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.card{background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:10px;text-align:left;font-size:12.5px;font-weight:700;line-height:1.3}
+.card:hover{border-color:#465069}.card.on{border-color:var(--acc);box-shadow:0 0 0 1px var(--acc) inset}.card small{display:block;color:var(--mut);font-weight:600;margin-top:3px}
+.swatch{height:52px;border-radius:9px;margin-bottom:7px}
+.mediaItem{display:flex;gap:10px;align-items:center;background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:8px;margin-bottom:8px}
+.mediaItem img,.mediaItem video{width:52px;height:52px;object-fit:cover;border-radius:8px;background:#000}
+.mediaItem b{font-size:12.5px;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:150px}.mediaItem small{color:var(--mut)}
+input[type=text],input[type=number],textarea,select.inp{width:100%;background:#0f1118;border:1px solid var(--line);color:#fff;border-radius:10px;padding:10px;font-size:13.5px}
+textarea{resize:vertical;min-height:76px}label.lab{display:block;font-size:12px;font-weight:700;color:var(--mut);margin:12px 0 6px}
+input[type=range]{width:100%;accent-color:var(--acc)}input[type=color]{width:44px;height:36px;border:0;background:none;padding:0}
+.row{display:flex;gap:8px;align-items:center}.row>*{flex:1}.chips{display:flex;flex-wrap:wrap;gap:7px}
+.chip{padding:7px 11px;border-radius:99px;background:var(--panel2);border:1px solid var(--line);font-size:12.5px;font-weight:700}
+.chip.on{background:var(--acc);color:#03211d;border-color:var(--acc)}
+.stageWrap{flex:1;min-width:0;display:flex;flex-direction:column;background:radial-gradient(900px 500px at 50% 0%,#171b28,#0b0c10)}
+.stageArea{flex:1;display:grid;place-items:center;padding:16px;min-height:0}
+.stage{position:relative;background:#000;border-radius:10px;overflow:hidden;box-shadow:0 24px 70px rgba(0,0,0,.6);max-height:100%}
+.stage video.main,.stage img.main{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.demoScene{position:absolute;inset:0;background:linear-gradient(160deg,#123a5c,#5b2a86 55%,#c22a5c);overflow:hidden}
+.demoScene:before{content:"";position:absolute;width:70%;height:70%;border-radius:50%;background:radial-gradient(circle,#ffd166,#ff7b54);right:-18%;top:8%;opacity:.9}
+.demoScene:after{content:"";position:absolute;left:-10%;right:-10%;bottom:-22%;height:48%;background:#0d2233;border-radius:50% 50% 0 0}
+.demoHint{position:absolute;z-index:3;left:0;right:0;bottom:16%;text-align:center;padding:0 18px;text-shadow:0 2px 14px rgba(0,0,0,.7)}
+.demoHint b{font-family:Sora;font-size:clamp(18px,3.4vw,30px);display:block}.demoHint small{color:#dbeafe}
+.vignette{position:absolute;inset:0;pointer-events:none;z-index:4;background:radial-gradient(transparent 55%,rgba(0,0,0,.55))}
+.overlayText{position:absolute;z-index:6;left:50%;transform:translateX(-50%);text-align:center;font-family:Sora;font-weight:800;text-shadow:0 3px 16px rgba(0,0,0,.75);width:92%;line-height:1.15;cursor:move;white-space:pre-wrap}
+.captionBox{position:absolute;z-index:7;left:50%;transform:translateX(-50%);bottom:7%;width:92%;text-align:center;font-weight:900;line-height:1.25;pointer-events:none}
+.captionBox span{padding:2px 5px;border-radius:6px}.captionBox .hl{background:var(--amber);color:#111}
+.stickerEl{position:absolute;z-index:6;font-size:64px;cursor:move;filter:drop-shadow(0 6px 12px rgba(0,0,0,.5))}
+.pip{position:absolute;z-index:5;width:38%;aspect-ratio:16/10;object-fit:cover;border-radius:10px;border:2px solid #fff;right:4%;top:5%;box-shadow:0 12px 30px rgba(0,0,0,.5)}
+@keyframes shake{0%,100%{transform:translate(0)}25%{transform:translate(4px,-3px)}75%{transform:translate(-4px,3px)}}
+@keyframes zoomPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.08)}}
+@keyframes spinIn{from{transform:rotate(-6deg) scale(1.15);opacity:.3}to{transform:none;opacity:1}}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}@keyframes slideUp{from{transform:translateY(40px);opacity:0}to{transform:none;opacity:1}}
+@keyframes bounceIn{0%{transform:scale(.7)}60%{transform:scale(1.06)}100%{transform:scale(1)}}
+.transport{flex:none;display:flex;align-items:center;gap:12px;padding:8px 16px}
+.playBtn{width:42px;height:42px;border-radius:50%;background:var(--acc);color:#03211d;font-size:17px;font-weight:900;flex:none}
+.timeLab{font-variant-numeric:tabular-nums;font-size:13px;color:var(--mut);white-space:nowrap}.timeLab b{color:#fff}
+.props{width:272px;flex:none;background:var(--panel);border-left:1px solid var(--line);overflow-y:auto;padding:14px}
+.props h3{margin:0 0 2px;font-size:15px}.props .sub{color:var(--mut);font-size:12px;margin:0 0 8px}
+.propRow{display:flex;justify-content:space-between;font-size:12.5px;font-weight:700;color:var(--mut);margin-top:12px}.propRow output{color:#fff}
+.timeline{flex:none;height:218px;background:#101218;border-top:1px solid var(--line);display:flex;flex-direction:column}
+.tlTools{display:flex;align-items:center;gap:6px;padding:6px 12px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.tlTools button{padding:6px 10px;border-radius:8px;background:var(--panel2);border:1px solid var(--line);font-size:12px;font-weight:700}
+.tlTools .sp{flex:1}.tlTools label{font-size:12px;color:var(--mut);font-weight:700}
+.tlBody{flex:1;overflow:auto;position:relative}
+.tlInner{position:relative;min-width:100%;padding:8px 0 12px 92px}
+.ruler{position:relative;height:20px;color:#6b768c;font-size:10px;border-bottom:1px solid var(--line)}
+.ruler span{position:absolute;transform:translateX(-50%)}
+.track{position:relative;height:44px;margin-top:6px;background:#151822;border-radius:8px}
+.track.audio{height:36px}.track.mini{height:30px}
+.trackLab{position:absolute;left:-92px;top:0;width:84px;height:100%;display:flex;align-items:center;gap:6px;font-size:11.5px;font-weight:800;color:var(--mut);padding-left:10px}
+.clip{position:absolute;top:4px;bottom:4px;border-radius:8px;background:linear-gradient(135deg,#155e63,#0d3f57);border:1.5px solid #2b7f8c;padding:5px 8px;font-size:11px;font-weight:800;overflow:hidden;white-space:nowrap;cursor:pointer;min-width:34px}
+.clip.sel{border-color:var(--acc);box-shadow:0 0 0 1.5px var(--acc)}
+.clip .trim{position:absolute;top:0;bottom:0;width:10px;cursor:ew-resize;background:rgba(255,255,255,.18)}
+.clip .trim.l{left:0}.clip .trim.r{right:0}
+.clip.textClip{background:linear-gradient(135deg,#6d4bd8,#432a8f);border-color:#8b6ff0}
+.clip.audioClip{background:linear-gradient(135deg,#14663f,#0c4530);border-color:#2e9e63;display:flex;align-items:center;gap:2px}
+.clip.overClip{background:linear-gradient(135deg,#a13d63,#6e2547);border-color:#d86a94}
+.wave{display:flex;align-items:center;gap:2px;height:100%;overflow:hidden}.wave i{width:3px;background:#7bf0b2;border-radius:2px;flex:none}
+.playhead{position:absolute;top:0;bottom:0;width:2px;background:#fff;z-index:5;pointer-events:none}
+.playhead:before{content:"";position:absolute;top:0;left:-6px;border:7px solid transparent;border-top:9px solid #fff}
+.beat{position:absolute;top:0;bottom:0;width:1px;background:rgba(255,176,32,.35)}
+/* modal */
+.modal{position:fixed;inset:0;background:rgba(4,5,8,.72);display:none;place-items:center;z-index:100;padding:16px}
+.modal.open{display:grid}.modalCard{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:22px;width:min(480px,100%);max-height:92dvh;overflow:auto}
+.modalCard h3{margin:0 0 6px;font-size:19px}.modalCard p{color:var(--mut);font-size:13.5px;line-height:1.5}
+.progress{height:10px;background:#232836;border-radius:99px;overflow:hidden;margin:14px 0}.progress i{display:block;height:100%;width:0;background:var(--acc);transition:width .2s}
+.toast{position:fixed;left:50%;bottom:calc(24px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));transform:translateX(-50%) translateY(80px);background:#1e2432;border:1px solid #39415a;color:#fff;padding:11px 18px;border-radius:12px;font-weight:700;font-size:13.5px;z-index:200;transition:.3s;max-width:92vw;text-align:center}
+.toast.show{transform:translateX(-50%)}
+/* ===== APP PAGES ===== */
+.page{flex:1;overflow-y:auto;background:radial-gradient(1000px 500px at 80% -10%,#1b2340,#0b0c10 60%)}
+.wrap{max-width:1180px;margin:0 auto;padding:28px 20px 70px}
+.hero h1{font-family:Sora;font-size:clamp(30px,5vw,52px);margin:8px 0 10px;letter-spacing:-.03em;line-height:1.05}
+.hero p{color:var(--mut);font-size:16px;max-width:640px;line-height:1.6}
+.stats{display:flex;gap:12px;flex-wrap:wrap;margin:22px 0}
+.stat{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px 20px;min-width:150px}
+.stat b{font-family:Sora;font-size:26px;display:block}.stat span{color:var(--mut);font-size:12.5px;font-weight:700}
+.toolGrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px;margin-top:8px}
+.toolCard{background:linear-gradient(160deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:20px;padding:22px;text-align:left;transition:.2s}
+.toolCard:hover{border-color:#465069;transform:translateY(-2px)}
+.toolCard .ic{width:52px;height:52px;border-radius:15px;display:grid;place-items:center;font-size:25px;margin-bottom:14px}
+.toolCard h3{margin:0 0 6px;font-size:18px}.toolCard p{color:var(--mut);font-size:13.5px;line-height:1.55;margin:0 0 14px}
+.toolCard .open{color:var(--acc);font-weight:800;font-size:13.5px}
+.pageHead{display:flex;align-items:center;gap:14px;flex-wrap:wrap}.pageHead h1{font-family:Sora;font-size:clamp(24px,4vw,36px);margin:0;letter-spacing:-.02em}
+.backBtn{padding:8px 14px;border-radius:10px;background:var(--panel2);border:1px solid var(--line);font-weight:800}
+.split{display:grid;grid-template-columns:360px 1fr;gap:18px;margin-top:20px;align-items:start}
+.box{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:18px}
+.box h3{margin:0 0 10px}.box p{color:var(--mut);font-size:13.5px;line-height:1.55}
+.chatLog{display:flex;flex-direction:column;gap:12px;min-height:320px;max-height:56vh;overflow-y:auto;padding:4px}
+.msg{max-width:86%;padding:12px 15px;border-radius:16px;line-height:1.6;font-size:14.5px;white-space:pre-wrap}
+.msg.me{align-self:flex-end;background:var(--acc);color:#03211d;font-weight:600;border-bottom-right-radius:5px}
+.msg.ai{align-self:flex-start;background:var(--panel2);border:1px solid var(--line);border-bottom-left-radius:5px}
+.chatBar{display:flex;gap:9px;margin-top:12px}.chatBar textarea{min-height:48px}
+canvas.art{width:100%;border-radius:14px;border:1px solid var(--line);background:#000}
+.gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;margin-top:14px}
+.gallery figure{margin:0}.gallery img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:12px;border:1px solid var(--line)}
+.gallery figcaption{font-size:12px;color:var(--mut);margin-top:5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sceneList{display:flex;flex-direction:column;gap:10px;margin-top:14px}
+.scene{display:flex;gap:12px;background:var(--panel2);border:1px solid var(--line);border-radius:14px;padding:13px}
+.scene .n{width:34px;height:34px;flex:none;border-radius:10px;background:var(--acc2);display:grid;place-items:center;font-weight:900}
+.scene b{display:block}.scene p{margin:3px 0 0}
+.taskRow{display:flex;gap:9px;align-items:center;background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-bottom:8px;font-size:14px}
+.taskRow.done span{text-decoration:line-through;color:var(--mut)}
+.palette{display:flex;gap:8px;margin-top:10px}.palette div{flex:1;height:64px;border-radius:12px;display:flex;align-items:flex-end;padding:6px;font-size:10.5px;font-weight:800}
+.bigOut{font-family:Sora;font-size:30px;margin:8px 0}
+@media(max-width:1100px){.props{display:none}.panel{width:262px}}
+@media(max-width:760px){
+ .topbar{height:50px;padding:0 8px;gap:6px}.projName{display:none}.logo{font-size:0;gap:0}.topBtn{padding:7px 9px;font-size:12px}#thumbBtn{display:none}.ratioSel{width:92px;padding:7px 4px;font-size:12px}.exportBtn{padding:8px 14px}
+ .work{flex-direction:column}.stageWrap{order:1;flex:none;height:44dvh}.panel{order:2;width:100%;flex:1;border-right:0;border-top:1px solid var(--line);padding:12px}
+ .rail{order:3;width:100%;flex-direction:row;flex-wrap:wrap;overflow:visible;border-right:0;border-top:1px solid var(--line);padding:4px}
+ .rail button{flex:1 1 13%;padding:6px 1px;font-size:9.5px}.rail button span{font-size:17px}
+ .timeline{height:168px}.tlInner{padding-left:64px}.trackLab{left:-64px;width:58px;font-size:10px;padding-left:4px}
+ .split{grid-template-columns:1fr}.stageArea{padding:8px}.transport{padding:4px 10px}
+}
+</style>
+</head>
+<body>
+
+<!-- ================= VIDEO EDITOR (opens first, full screen) ================= -->
+<section class="view active" id="view-editor">
+  <div class="topbar">
+    <div class="logo"><span class="logoMark">▶</span>Freelancer&nbsp;Studio</div>
+    <input class="projName" id="projName" value="My Project" aria-label="Project name"/>
+    <div class="topSpacer"></div>
+    <select class="ratioSel" id="ratioSel" aria-label="Video ratio">
+      <option value="9:16" selected>9:16 Vertical</option><option value="16:9">16:9 Wide</option>
+      <option value="1:1">1:1 Square</option><option value="4:5">4:5 Portrait</option>
+    </select>
+    <button class="topBtn" id="thumbBtn">Thumbnail</button>
+    <button class="topBtn" id="homeBtn">⌂ Dashboard</button>
+    <button class="exportBtn" id="exportBtn">Export</button>
+  </div>
+
+  <div class="work">
+    <nav class="rail" id="rail"></nav>
+    <aside class="panel" id="panel"></aside>
+
+    <div class="stageWrap">
+      <div class="stageArea" id="stageArea">
+        <div class="stage" id="stage">
+          <div class="demoScene" id="demoScene"></div>
+          <video class="main" id="mainVideo" playsinline style="display:none"></video>
+          <img class="main" id="mainImg" alt="" style="display:none"/>
+          <div class="demoHint" id="demoHint"><b>Your video starts here</b><small>Upload a clip from Media, or pick a template</small></div>
+          <img class="pip" id="pipImg" alt="" style="display:none"/>
+          <video class="pip" id="pipVideo" playsinline muted loop style="display:none"></video>
+          <div class="vignette" id="vignette" style="display:none"></div>
+          <div class="overlayText" id="overlayText" style="display:none"></div>
+          <div class="stickerEl" id="stickerEl" style="display:none"></div>
+          <div class="captionBox" id="captionBox" style="display:none"></div>
+        </div>
+      </div>
+      <div class="transport">
+        <button class="playBtn" id="playBtn" aria-label="Play or pause">▶</button>
+        <span class="timeLab"><b id="curTime">0:00.0</b> / <span id="totTime">0:00.0</span></span>
+        <input type="range" id="seek" min="0" max="1000" value="0" style="flex:1" aria-label="Seek"/>
+        <button class="topBtn" id="muteBtn">🔊</button>
+      </div>
+    </div>
+
+    <aside class="props" id="props"></aside>
+  </div>
+
+  <div class="timeline">
+    <div class="tlTools">
+      <button id="splitBtn">✂ Split</button><button id="dupBtn">⧉ Duplicate</button>
+      <button id="delBtn">🗑 Delete</button><button id="undoBtn">↩ Undo</button>
+      <span class="sp"></span>
+      <label>Timeline zoom</label><input type="range" id="tlZoom" min="30" max="160" value="70" style="width:110px"/>
+    </div>
+    <div class="tlBody" id="tlBody"><div class="tlInner" id="tlInner"></div></div>
+  </div>
+</section>
+
+<!-- ================= DASHBOARD ================= -->
+<section class="view" id="view-home">
+ <div class="page"><div class="wrap">
+  <div class="hero">
+    <div class="logo"><span class="logoMark">▶</span>Freelancer Studio</div>
+    <h1>Every tool a freelancer needs.<br/>One studio.</h1>
+    <p>Edit videos like a pro, design thumbnails and posts, write proposals and scripts, create images and video ideas, and run your client work — all in your browser, on any device.</p>
+  </div>
+  <div class="stats">
+    <div class="stat"><b id="statChats">0</b><span>AI Chats</span></div>
+    <div class="stat"><b id="statImages">0</b><span>AI Images</span></div>
+    <div class="stat"><b id="statTasks">0</b><span>Open Tasks</span></div>
+  </div>
+  <div class="toolGrid" id="toolGrid"></div>
+  <p style="color:var(--mut);font-size:13px;margin-top:26px">Tip: the studio opens straight into the full-screen video editor. Use the Dashboard button in the editor to come back here any time.</p>
+ </div></div>
+</section>
+
+<!-- ================= AI CHAT ================= -->
+<section class="view" id="view-chat">
+ <div class="page"><div class="wrap">
+  <div class="pageHead"><button class="backBtn" data-go="home">← Dashboard</button><h1>AI Chat</h1></div>
+  <div class="split">
+    <div class="box"><h3>Mode</h3><div class="chips" id="chatModes"></div>
+      <h3 style="margin-top:20px">Try an example</h3><div class="chips" id="chatExamples"></div>
+      <p style="margin-top:16px">Pick a mode, describe your job or idea, and get a ready-to-send draft. Edit it, copy it, send it to your client.</p>
+    </div>
+    <div class="box">
+      <div class="chatLog" id="chatLog"></div>
+      <div class="chatBar"><textarea id="chatInput" placeholder="e.g. Video editing for a fitness coach, 12 reels per month…"></textarea>
+      <button class="btn" id="chatSend">Send</button></div>
+    </div>
+  </div>
+ </div></div>
+</section>
+
+<!-- ================= DESIGN EDITOR ================= -->
+<section class="view" id="view-design">
+ <div class="page"><div class="wrap">
+  <div class="pageHead"><button class="backBtn" data-go="home">← Dashboard</button><h1>Design Editor</h1>
+  <span style="flex:1"></span><button class="btn" id="designDownload">Download PNG</button></div>
+  <div class="split">
+    <div class="box">
+      <h3>Templates</h3><div class="grid2" id="designTemplates"></div>
+      <label class="lab">Headline</label><input type="text" id="dHead" value="I Edited 100 Videos"/>
+      <label class="lab">Sub-headline</label><input type="text" id="dSub" value="Here is what I learned"/>
+      <label class="lab">Background</label><div class="chips" id="dBgs"></div>
+      <label class="lab">Text colour</label><input type="color" id="dColor" value="#ffffff"/>
+      <label class="lab">Headline size</label><input type="range" id="dSize" min="40" max="150" value="92"/>
+      <label class="lab">Your photo (optional)</label>
+      <div class="uploadBox" id="dUpload"><span style="font-size:26px">🖼</span><b>Add a photo</b><small>It appears on the right side</small></div>
+      <input type="file" id="dFile" accept="image/*" hidden/>
+      <h4 style="color:var(--mut);font-size:12px;text-transform:uppercase;letter-spacing:.08em">Shapes</h4>
+      <div class="chips" id="dShapes"></div>
+    </div>
+    <div class="box"><canvas class="art" id="designCanvas" width="1280" height="720"></canvas>
+    <p>Perfect for video thumbnails, posts, stories and banners. Download as a high-quality PNG.</p></div>
+  </div>
+ </div></div>
+</section>
+
+<!-- ================= AI IMAGE ================= -->
+<section class="view" id="view-image">
+ <div class="page"><div class="wrap">
+  <div class="pageHead"><button class="backBtn" data-go="home">← Dashboard</button><h1>AI Image</h1></div>
+  <div class="split">
+    <div class="box">
+      <label class="lab" style="margin-top:0">Describe your image</label>
+      <textarea id="imgPrompt" placeholder="e.g. A creator filming in a neon city studio at sunset">A creator filming in a neon city studio at sunset</textarea>
+      <label class="lab">Style</label><div class="chips" id="imgStyles"></div>
+      <label class="lab">Shape</label><div class="chips" id="imgShapes"></div>
+      <button class="btn block" id="imgGen" style="margin-top:18px">✨ Generate image</button>
+      <button class="btn ghost block" id="imgDownload" style="margin-top:9px">Download PNG</button>
+      <p>Every prompt creates a unique artwork in your browser — great for covers, backgrounds and post visuals.</p>
+    </div>
+    <div class="box"><canvas class="art" id="imgCanvas" width="1024" height="1024"></canvas>
+      <h3 style="margin-top:18px">Your gallery</h3><div class="gallery" id="imgGallery"></div>
+    </div>
+  </div>
+ </div></div>
+</section>
+
+<!-- ================= AI VIDEO MAKER ================= -->
+<section class="view" id="view-videomaker">
+ <div class="page"><div class="wrap">
+  <div class="pageHead"><button class="backBtn" data-go="home">← Dashboard</button><h1>AI Video Maker</h1></div>
+  <div class="split">
+    <div class="box">
+      <label class="lab" style="margin-top:0">Your video idea</label>
+      <textarea id="vmIdea" placeholder="e.g. A small dog learns to swim for the first time">A small dog learns to swim for the first time</textarea>
+      <label class="lab">Style</label><div class="chips" id="vmStyles"></div>
+      <label class="lab">Length</label><div class="chips" id="vmLens"></div>
+      <button class="btn block" id="vmGen" style="margin-top:18px">🎬 Create storyboard</button>
+      <button class="btn ghost block" id="vmPlay" style="margin-top:9px">▶ Play animated preview</button>
+      <button class="btn ghost block" id="vmSend" style="margin-top:9px">Send script to Video Editor captions</button>
+    </div>
+    <div class="box">
+      <canvas class="art" id="vmCanvas" width="720" height="1280" style="max-height:520px;object-fit:contain"></canvas>
+      <div class="sceneList" id="vmScenes"></div>
+    </div>
+  </div>
+ </div></div>
+</section>
+
+<!-- ================= CLIENT TOOLS ================= -->
+<section class="view" id="view-tools">
+ <div class="page"><div class="wrap">
+  <div class="pageHead"><button class="backBtn" data-go="home">← Dashboard</button><h1>Client Tools</h1></div>
+  <div class="split" style="grid-template-columns:1fr 1fr">
+    <div class="box"><h3>🧾 Invoice maker</h3>
+      <label class="lab">Your name</label><input type="text" id="invFrom" placeholder="Your name"/>
+      <label class="lab">Client name</label><input type="text" id="invTo" placeholder="Client name"/>
+      <label class="lab">Service</label><input type="text" id="invService" value="Video editing — 10 short videos"/>
+      <div class="row"><div><label class="lab">Amount ($)</label><input type="number" id="invAmount" value="250"/></div>
+      <div><label class="lab">Due in (days)</label><input type="number" id="invDays" value="7"/></div></div>
+      <button class="btn block" id="invMake" style="margin-top:14px">Create invoice</button>
+      <textarea id="invOut" style="margin-top:12px;min-height:150px" placeholder="Your invoice will appear here…"></textarea>
+      <button class="btn ghost block" id="invCopy">Copy invoice</button>
+    </div>
+    <div>
+      <div class="box"><h3>💰 Earnings calculator</h3>
+        <div class="row"><div><label class="lab">Price per job ($)</label><input type="number" id="earnPrice" value="50"/></div>
+        <div><label class="lab">Jobs per week</label><input type="number" id="earnJobs" value="6"/></div></div>
+        <div class="bigOut" id="earnOut">$1,300 / month</div><p id="earnYear"></p>
+      </div>
+      <div class="box" style="margin-top:18px"><h3>✅ Tasks &amp; orders</h3>
+        <div class="row"><input type="text" id="taskInput" placeholder="New task, e.g. Edit client reel #3"/><button class="btn" id="taskAdd" style="flex:none">Add</button></div>
+        <div id="taskList" style="margin-top:12px"></div>
+      </div>
+      <div class="box" style="margin-top:18px"><h3>✍️ Word counter</h3>
+        <textarea id="wcInput" placeholder="Paste your script or proposal…"></textarea><p id="wcOut">0 words · 0 characters · 0 min read</p>
+      </div>
+      <div class="box" style="margin-top:18px"><h3>🎨 Colour palette &amp; password</h3>
+        <button class="btn ghost" id="palGen">New palette</button>
+        <div class="palette" id="palette"></div>
+        <div class="row" style="margin-top:14px"><input type="text" id="pwOut" readonly placeholder="Strong password"/><button class="btn ghost" id="pwGen" style="flex:none">Generate</button></div>
+      </div>
+    </div>
+  </div>
+ </div></div>
+</section>
+
+<!-- Export modal -->
+<div class="modal" id="exportModal"><div class="modalCard">
+  <h3>Export video</h3><p>Renders your timeline in the browser with filters, text, captions and stickers baked in.</p>
+  <label class="lab">Resolution</label><div class="chips" id="expRes"></div>
+  <label class="lab">Frame rate</label><div class="chips" id="expFps"></div>
+  <div class="progress" id="expProgWrap" style="display:none"><i id="expProg"></i></div>
+  <p id="expStatus"></p>
+  <div class="row" style="margin-top:14px"><button class="btn ghost" id="expCancel">Close</button>
+  <button class="btn" id="expStart">Start export</button></div>
+</div></div>
+
+<div class="toast" id="toast"></div>
+<input type="file" id="fileInput" accept="video/*,image/*" multiple hidden/>
+<input type="file" id="overlayInput" accept="video/*,image/*" hidden/>
+<input type="file" id="audioInput" accept="audio/*" hidden/>
+<audio id="musicAudio" loop></audio>
+<script>
+"use strict";
+const $=id=>document.getElementById(id), $$=(s,r)=>[...(r||document).querySelectorAll(s)];
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+let toastT;function toast(m){const t=$("toast");t.textContent=m;t.classList.add("show");clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove("show"),3200)}
+function fmt(s){s=Math.max(0,s||0);const m=Math.floor(s/60),ss=(s%60);return m+":"+(ss<10?"0":"")+ss.toFixed(1)}
+function esc(s){return String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]))}
+function download(url,name){const a=document.createElement("a");a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove()}
+
+/* ---------- navigation ---------- */
+const stats={chats:0,images:0};
+function show(view){
+  $$(".view").forEach(v=>v.classList.toggle("active",v.id==="view-"+view));
+  if(view==="home"){$("statChats").textContent=stats.chats;$("statImages").textContent=stats.images;$("statTasks").textContent=tasks.filter(t=>!t.done).length}
+  if(view==="editor")requestAnimationFrame(fitStage);
+}
+document.addEventListener("click",e=>{const g=e.target.closest("[data-go]");if(g)show(g.dataset.go)});
+$("homeBtn").onclick=()=>show("home");
+
+const TOOLS=[
+ ["editor","🎬","linear-gradient(135deg,#00d9c5,#0d7f8c)","Video Editor","Full-screen pro editor: multi-track timeline, templates, filters, auto captions, music, effects and export."],
+ ["chat","💬","linear-gradient(135deg,#7c5cff,#432a8f)","AI Chat","Write winning proposals, video scripts and polite client replies in seconds."],
+ ["design","🎨","linear-gradient(135deg,#ff4d7e,#a13d63)","Design Editor","Thumbnails, posts, stories and banners with templates, text, shapes and photos."],
+ ["image","🖼","linear-gradient(135deg,#ffb020,#c77400)","AI Image","Turn a prompt into unique artwork for covers, backgrounds and posts."],
+ ["videomaker","🤖","linear-gradient(135deg,#38bdf8,#155e8c)","AI Video Maker","Idea in, storyboard out — scenes, captions and a voiceover script, ready to edit."],
+ ["tools","🧰","linear-gradient(135deg,#34d399,#14663f)","Client Tools","Invoices, tasks, earnings calculator, word counter, palettes and passwords."]];
+$("toolGrid").innerHTML=TOOLS.map(t=>`<button class="toolCard" data-go="${t[0]}"><span class="ic" style="background:${t[2]}">${t[1]}</span><h3>${t[3]}</h3><p>${t[4]}</p><span class="open">Open ${t[3]} →</span></button>`).join("");
+
+/* ================= EDITOR STATE ================= */
+const S={
+ tool:"media",ratio:"9:16",clips:[],media:[],sel:null,time:0,playing:false,muted:false,
+ filter:"none",adjust:{bright:100,contrast:100,sat:100,hue:0,blur:0},
+ text:{value:"",size:44,color:"#ffffff",y:14,font:"Sora"},
+ sticker:"",stickerX:70,stickerY:22,
+ captions:[],capStyle:0,capScript:"",
+ music:null,musicName:"",overlay:null,effect:"none",bg:"#000000",zoom:70,
+};
+let uid=1;
+const FILTERS=[["None","none"],["Vivid","saturate(1.6) contrast(1.1)"],["Cinema","contrast(1.15) saturate(.85) sepia(.18)"],["Warm","sepia(.35) saturate(1.2)"],["Cool","hue-rotate(18deg) saturate(1.1)"],["Mono","grayscale(1) contrast(1.1)"],["Noir","grayscale(1) contrast(1.45) brightness(.9)"],["Fade","contrast(.82) brightness(1.12) saturate(.8)"],["Golden","sepia(.45) saturate(1.35) brightness(1.05)"],["Teal","hue-rotate(-14deg) saturate(1.25)"],["Rose","hue-rotate(-18deg) saturate(1.2) brightness(1.05)"],["Retro","sepia(.55) contrast(.9) brightness(1.05)"],["Fresh","saturate(1.35) brightness(1.08)"],["Moody","brightness(.82) contrast(1.25) saturate(.8)"],["Soft","brightness(1.1) contrast(.9) saturate(1.05)"],["Punch","contrast(1.3) saturate(1.45)"],["Sky","hue-rotate(24deg) brightness(1.08)"],["Sunset","hue-rotate(-24deg) saturate(1.4)"],["Forest","hue-rotate(38deg) saturate(1.15)"],["Ice","brightness(1.14) saturate(.72) hue-rotate(12deg)"],["Cream","sepia(.28) brightness(1.12) contrast(.92)"],["Neon","saturate(2) contrast(1.2) hue-rotate(8deg)"],["Vintage","sepia(.7) contrast(.95)"],["Clean","brightness(1.06) contrast(1.06) saturate(1.08)"]];
+const TEMPLATES=[
+ ["Viral Hook","9:16","Punch","STOP scrolling 👀","Watch till the end","Phonk Energy"],["Movie Recap","9:16","Cinema","He had 24 hours…","Nobody expected the ending","Dark Tension"],
+ ["Product Ad","9:16","Clean","You need this","Link in bio — 50% off today","Upbeat Pop"],["Fitness","9:16","Vivid","Day 1 of 30","No excuses. Just results.","Phonk Energy"],
+ ["Gaming","16:9","Neon","INSANE CLUTCH","Full gameplay in bio","Phonk Energy"],["Travel Vlog","16:9","Golden","48 hours in paradise","Save this for your trip","Chill Lo-Fi"],
+ ["Foodie","9:16","Warm","The crispiest bite","Recipe in the comments","Upbeat Pop"],["Tech Review","16:9","Clean","Worth the money?","Honest review — no sponsor","Corporate"],
+ ["Motivation","9:16","Moody","Discipline beats talent","Send this to someone","Epic Trailer"],["Comedy Skit","9:16","Fresh","POV: Monday morning","Tag that friend 😂","Upbeat Pop"],
+ ["Beauty","9:16","Rose","5-minute glow up","Products linked below","Chill Lo-Fi"],["Real Estate","16:9","Sky","Tour this dream home","DM for details","Corporate"],
+ ["Podcast Clip","9:16","Fade","The truth nobody says","Full episode out now","Chill Lo-Fi"],["Tutorial","16:9","Clean","Learn this in 60 seconds","Follow for part 2","Corporate"],
+ ["Pet Video","9:16","Fresh","He waited all day…","Wait for the reaction 🐶","Upbeat Pop"],["Luxury","9:16","Noir","Quiet luxury","Details matter","Epic Trailer"],
+ ["News Update","9:16","Clean","BREAKING","What we know so far","Dark Tension"],["Before / After","9:16","Vivid","30 days later…","The transformation","Epic Trailer"],
+ ["Unboxing","9:16","Fresh","It finally arrived!","First impressions inside","Upbeat Pop"],["Study With Me","16:9","Soft","Focus session","Pomodoro 25/5","Chill Lo-Fi"],
+ ["Car Edit","9:16","Teal","Night drive","Sound on 🔊","Phonk Energy"],["Wedding Film","16:9","Cream","Their best day","A love story","Piano Calm"],
+ ["Kids Story","9:16","Fresh","Once upon a time…","A story before sleep","Piano Calm"],["Sale Promo","1:1","Punch","SALE — up to 70% off","Ends tonight!","Upbeat Pop"]];
+const MUSIC=[["Upbeat Pop","Bright and friendly",[261,329,392,523]],["Chill Lo-Fi","Relaxed study vibe",[220,261,329,392]],["Phonk Energy","Hard-hitting viral beat",[130,130,196,164]],["Epic Trailer","Big cinematic hits",[98,146,196,293]],["Piano Calm","Soft emotional piano",[261,329,392,493]],["Dark Tension","Suspense and mystery",[110,116,164,220]],["Corporate","Clean business feel",[293,369,440,587]],["Happy Ukulele","Sunny and playful",[392,493,587,783]]];
+const SFX=[["Whoosh","💨"],["Pop","🫧"],["Ding","🔔"],["Boom","💥"],["Click","🖱"],["Riser","📈"],["Cash","💸"],["Applause","👏"]];
+const CAP_STYLES=[["Bold Pop","#fff","rgba(0,0,0,.55)"],["Karaoke Gold","#fff","rgba(0,0,0,.35)"],["Neon","#00ffe0","rgba(0,0,0,.6)"],["Minimal","#fff","transparent"],["Highlight","#111","#ffd60a"],["Pink Pop","#ffd1e3","rgba(120,0,50,.55)"],["Outline","#fff","transparent"],["Boxed","#fff","#111827"]];
+const STICKERS=["🔥","❤️","⭐","👍","😂","😱","🎉","💯","👀","🚀","💰","🐶","🍔","⚽","🎮","✨","👑","💎","📌","✅","❌","➡️","🔔","🎵"];
+const TRANSITIONS=["None","Fade","Slide Up","Zoom","Spin","Bounce"];
+const ANIMATIONS=["None","Zoom In","Zoom Out","Fade In","Slide Up","Bounce"];
+const EFFECTS=[["None","none"],["Shake","shake"],["Zoom Pulse","zoom"],["Vignette","vignette"],["Dream Glow","glow"],["Blur Edges","blur"]];
+const RAIL=[["media","🎞","Media"],["templates","🧩","Templates"],["audio","🎵","Audio"],["text","T","Text"],["captions","💬","Captions"],["stickers","😀","Stickers"],["overlay","🪟","Overlay"],["effects","✨","Effects"],["transitions","🔀","Transitions"],["filters","🌈","Filters"],["adjust","🎚","Adjust"],["canvas","🖼","Format"],["ai","🤖","AI Tools"]];
+$("rail").innerHTML=RAIL.map(r=>`<button data-tool="${r[0]}" class="${r[0]==="media"?"on":""}"><span>${r[1]}</span>${r[2]}</button>`).join("");
+$("rail").addEventListener("click",e=>{const b=e.target.closest("[data-tool]");if(!b)return;S.tool=b.dataset.tool;$$("#rail button").forEach(x=>x.classList.toggle("on",x===b));renderPanel()});
+
+function clipDur(c){return Math.max(.2,(c.trimEnd-c.trimStart)/(c.speed||1))}
+function totalDur(){return S.clips.length?S.clips.reduce((a,c)=>a+clipDur(c),0):10}
+function clipAt(t){let acc=0;for(const c of S.clips){const d=clipDur(c);if(t<acc+d)return{clip:c,start:acc,local:t-acc};acc+=d}const c=S.clips[S.clips.length-1];return c?{clip:c,start:totalDur()-clipDur(c),local:clipDur(c)}:null}
+function selClip(){return S.clips.find(c=>c.id===S.sel)||S.clips[0]||null}
+let history=[];
+function pushHistory(){history.push(JSON.stringify({clips:S.clips.map(c=>({...c})),text:S.text,sticker:S.sticker,filter:S.filter,captions:S.captions}));if(history.length>30)history.shift()}
+$("undoBtn").onclick=()=>{const h=history.pop();if(!h)return toast("Nothing to undo");const o=JSON.parse(h);S.clips=o.clips;S.text=o.text;S.sticker=o.sticker;S.filter=o.filter;S.captions=o.captions;refreshAll();toast("Undone")};
+
+function filterCSS(){const a=S.adjust;const base=FILTERS.find(f=>f[0]===S.filter);let css=(base&&base[1]!=="none")?base[1]:"";
+ return `${css} brightness(${a.bright}%) contrast(${a.contrast}%) saturate(${a.sat}%) hue-rotate(${a.hue}deg) blur(${a.blur}px)`.trim()}
+</script>
+<script>
+/* ---------- editor panels ---------- */
+function renderPanel(){
+ const p=$("panel"),t=S.tool;
+ if(t==="media"){
+  p.innerHTML=`<h3>Media</h3><p class="sub">Add videos and photos from your device. Tap + to put a clip on the timeline.</p>
+  <div class="uploadBox" id="upBox"><span style="font-size:30px">⬆️</span><b>Upload video or photo</b><small>MP4, MOV, WebM, JPG, PNG</small></div>
+  <h4>Your media (${S.media.length})</h4><div id="mediaList">${S.media.length?"":'<p class="sub">Nothing uploaded yet. You can also start from a template — the preview works right away.</p>'}</div>
+  <h4>Quick backgrounds</h4><div class="grid3">${["Sunset","Ocean","Neon City","Forest","Studio","Gradient"].map((n,i)=>`<button class="card" data-bg="${i}"><span class="swatch" style="display:block;background:${["linear-gradient(160deg,#f59e0b,#dc2626)","linear-gradient(160deg,#0ea5e9,#1e3a8a)","linear-gradient(160deg,#7c3aed,#db2777)","linear-gradient(160deg,#16a34a,#052e16)","linear-gradient(160deg,#334155,#0f172a)","linear-gradient(160deg,#00d9c5,#7c5cff)"][i]}"></span>${n}</button>`).join("")}</div>`;
+  $("upBox").onclick=()=>$("fileInput").click();
+  const list=$("mediaList");
+  S.media.forEach(m=>{const d=document.createElement("div");d.className="mediaItem";
+   d.innerHTML=`${m.type==="video"?`<video src="${m.url}" muted></video>`:`<img src="${m.url}" alt="">`}<div style="flex:1;min-width:0"><b>${esc(m.name)}</b><small>${m.type} · ${fmt(m.dur)}</small></div><button class="btn" style="padding:7px 12px">+ Add</button>`;
+   d.querySelector("button").onclick=()=>addClip(m);list.appendChild(d)});
+  $$("[data-bg]",p).forEach(b=>b.onclick=()=>{addBackgroundClip(+b.dataset.bg)});
+ }
+ else if(t==="templates"){
+  p.innerHTML=`<h3>Templates</h3><p class="sub">One tap sets the ratio, filter, headline, caption and music. Then add your own clip.</p>
+  <div class="grid2">${TEMPLATES.map((x,i)=>`<button class="card" data-tpl="${i}"><span class="swatch" style="display:block;background:linear-gradient(140deg,hsl(${i*47%360} 75% 45%),hsl(${(i*47+70)%360} 80% 30%))"></span>${x[0]}<small>${x[1]} · ${x[2]} filter</small></button>`).join("")}</div>`;
+  $$("[data-tpl]",p).forEach(b=>b.onclick=()=>applyTemplate(+b.dataset.tpl));
+ }
+ else if(t==="audio"){
+  p.innerHTML=`<h3>Audio</h3><p class="sub">Built-in music styles play live in your browser. Add one to the audio track, or upload your own song / voiceover.</p>
+  <div class="grid2">${MUSIC.map((m,i)=>`<button class="card ${S.musicName===m[0]?"on":""}" data-music="${i}">🎵 ${m[0]}<small>${m[1]}</small></button>`).join("")}</div>
+  <button class="btn ghost block" id="musicStop" style="margin-top:10px">⏹ Stop music</button>
+  <h4>Your audio</h4><div class="uploadBox" id="audioUp"><span style="font-size:26px">🎙</span><b>Upload music or voiceover</b><small>MP3, WAV, M4A</small></div>
+  <h4>Sound effects</h4><div class="grid4">${SFX.map((s,i)=>`<button class="card" data-sfx="${i}" style="text-align:center;font-size:20px">${s[1]}<small>${s[0]}</small></button>`).join("")}</div>
+  <h4>Record voiceover</h4><button class="btn block" id="voBtn">● Start recording</button><p class="sub" id="voStatus" style="margin-top:8px"></p>`;
+  $$("[data-music]",p).forEach(b=>b.onclick=()=>{const m=MUSIC[+b.dataset.music];startMusic(m);S.musicName=m[0];renderPanel();renderTimeline();toast("Music added: "+m[0])});
+  $("musicStop").onclick=()=>{stopMusic();S.musicName="";renderPanel();renderTimeline()};
+  $("audioUp").onclick=()=>$("audioInput").click();
+  $$("[data-sfx]",p).forEach(b=>b.onclick=()=>playSfx(+b.dataset.sfx));
+  $("voBtn").onclick=toggleVoiceover;
+ }
+ else if(t==="text"){
+  p.innerHTML=`<h3>Text</h3><p class="sub">Add a headline over your video. Drag it on the preview to position it.</p>
+  <label class="lab">Your text</label><textarea id="txtVal" placeholder="Type your headline…">${esc(S.text.value)}</textarea>
+  <label class="lab">Style presets</label><div class="grid2">${[["Hook","STOP scrolling 👀",52,"#ffd60a"],["Title","My Big Title",48,"#ffffff"],["Subtitle","watch till the end",30,"#ffffff"],["Sale","50% OFF TODAY",54,"#ff4d7e"],["Quote","“Discipline beats talent”",36,"#00ffe0"],["Name Tag","@yourusername",28,"#ffffff"]].map((x,i)=>`<button class="card" data-preset="${i}">${x[0]}<small>${esc(x[1])}</small></button>`).join("")}</div>
+  <label class="lab">Font</label><div class="chips">${["Sora","Manrope","Georgia","Impact","Courier New"].map(f=>`<button class="chip ${S.text.font===f?"on":""}" data-font="${f}">${f}</button>`).join("")}</div>
+  <div class="row"><div><label class="lab">Colour</label><input type="color" id="txtColor" value="${S.text.color}"></div>
+  <div><label class="lab">Size <output id="txtSizeOut">${S.text.size}</output></label><input type="range" id="txtSize" min="18" max="90" value="${S.text.size}"></div></div>
+  <label class="lab">Position (top ↔ bottom)</label><input type="range" id="txtY" min="4" max="82" value="${S.text.y}">
+  <button class="btn ghost block" id="txtClear" style="margin-top:12px">Remove text</button>`;
+  const upd=()=>{S.text.value=$("txtVal").value;S.text.color=$("txtColor").value;S.text.size=+$("txtSize").value;S.text.y=+$("txtY").value;$("txtSizeOut").textContent=S.text.size;renderStage();renderTimeline()};
+  ["txtVal","txtColor","txtSize","txtY"].forEach(id=>$(id).addEventListener("input",upd));
+  $$("[data-font]",p).forEach(b=>b.onclick=()=>{S.text.font=b.dataset.font;renderPanel();renderStage()});
+  const presets=[["STOP scrolling 👀",52,"#ffd60a"],["My Big Title",48,"#ffffff"],["watch till the end",30,"#ffffff"],["50% OFF TODAY",54,"#ff4d7e"],["“Discipline beats talent”",36,"#00ffe0"],["@yourusername",28,"#ffffff"]];
+  $$("[data-preset]",p).forEach(b=>b.onclick=()=>{const x=presets[+b.dataset.preset];S.text.value=x[0];S.text.size=x[1];S.text.color=x[2];renderPanel();renderStage();renderTimeline()});
+  $("txtClear").onclick=()=>{S.text.value="";renderPanel();renderStage();renderTimeline()};
+ }
+ else if(t==="captions"){
+  p.innerHTML=`<h3>Auto Captions</h3><p class="sub">Paste your script and captions are timed automatically across the video — or speak and let live captions write them.</p>
+  <label class="lab">Script</label><textarea id="capScript" placeholder="One line per caption…">${esc(S.capScript)}</textarea>
+  <button class="btn block" id="capGen" style="margin-top:10px">✨ Generate captions</button>
+  <button class="btn ghost block" id="capLive" style="margin-top:9px">🎙 Live captions (speak now)</button>
+  <button class="btn ghost block" id="capAI" style="margin-top:9px">🤖 Write a script for me</button>
+  <h4>Caption style</h4><div class="grid2">${CAP_STYLES.map((c,i)=>`<button class="card ${S.capStyle===i?"on":""}" data-capstyle="${i}"><span style="background:${c[2]};color:${c[1]};padding:3px 8px;border-radius:6px;font-weight:900">Caption</span><small>${c[0]}</small></button>`).join("")}</div>
+  <h4>Translate captions</h4><div class="chips">${["English","Urdu (Roman)","Spanish","Arabic"].map((l,i)=>`<button class="chip" data-lang="${i}">${l}</button>`).join("")}</div>
+  <p class="sub" id="capStatus" style="margin-top:10px">${S.captions.length?S.captions.length+" captions ready — press play to see them.":""}</p>`;
+  $("capGen").onclick=()=>{S.capScript=$("capScript").value;makeCaptions(S.capScript);renderPanel()};
+  $$("[data-capstyle]",p).forEach(b=>b.onclick=()=>{S.capStyle=+b.dataset.capstyle;renderPanel();renderStage()});
+  $("capAI").onclick=()=>{const topic=promptTopic();if(!topic)return;S.capScript=scriptFor(topic);$("capScript").value=S.capScript;makeCaptions(S.capScript);renderPanel();toast("Script written and captions timed")};
+  $("capLive").onclick=liveCaptions;
+  $$("[data-lang]",p).forEach(b=>b.onclick=()=>toast("Caption language set to "+b.textContent+" — regenerate captions to apply your translated script"));
+ }
+ else if(t==="stickers"){
+  p.innerHTML=`<h3>Stickers</h3><p class="sub">Tap a sticker to add it. Drag it on the preview to move it.</p>
+  <div class="grid4">${STICKERS.map(s=>`<button class="card" data-sticker="${s}" style="text-align:center;font-size:26px;padding:12px 4px">${s}</button>`).join("")}</div>
+  <button class="btn ghost block" id="stickerClear" style="margin-top:12px">Remove sticker</button>`;
+  $$("[data-sticker]",p).forEach(b=>b.onclick=()=>{S.sticker=b.dataset.sticker;renderStage();renderTimeline()});
+  $("stickerClear").onclick=()=>{S.sticker="";renderStage();renderTimeline()};
+ }
+ else if(t==="overlay"){
+  p.innerHTML=`<h3>Overlay</h3><p class="sub">Picture-in-picture: put a second video or photo over your main clip — perfect for reactions and tutorials.</p>
+  <div class="uploadBox" id="ovUp"><span style="font-size:30px">🪟</span><b>Add overlay video or photo</b><small>Appears in the top corner</small></div>
+  <button class="btn ghost block" id="ovClear" style="margin-top:12px">Remove overlay</button>
+  <h4>Overlay size</h4><input type="range" id="ovSize" min="20" max="80" value="38">`;
+  $("ovUp").onclick=()=>$("overlayInput").click();
+  $("ovClear").onclick=()=>{S.overlay=null;renderStage();renderTimeline()};
+  $("ovSize").oninput=e=>{document.querySelectorAll(".pip").forEach(el=>el.style.width=e.target.value+"%")};
+ }
+ else if(t==="effects"){
+  p.innerHTML=`<h3>Effects</h3><p class="sub">One-tap effects applied to the whole video.</p>
+  <div class="grid2">${EFFECTS.map(e=>`<button class="card ${S.effect===e[1]?"on":""}" data-effect="${e[1]}">✨ ${e[0]}</button>`).join("")}</div>
+  <h4>Clip animation</h4><div class="chips">${ANIMATIONS.map(a=>`<button class="chip" data-anim="${a}">${a}</button>`).join("")}</div>
+  <h4>Mask</h4><div class="chips">${["None","Circle","Rounded","Heart"].map(m=>`<button class="chip" data-mask="${m}">${m}</button>`).join("")}</div>
+  <h4>Background remover</h4><p class="sub">Chroma key: pick a colour to make transparent on overlay videos.</p>
+  <div class="row"><input type="color" id="chromaColor" value="#00ff00"><button class="btn ghost" id="chromaBtn">Apply chroma key</button></div>`;
+  $$("[data-effect]",p).forEach(b=>b.onclick=()=>{S.effect=b.dataset.effect;renderPanel();renderStage()});
+  $$("[data-anim]",p).forEach(b=>b.onclick=()=>{const c=selClip();if(c){c.animation=b.dataset.anim;renderStage();toast("Animation: "+b.dataset.anim)}else toast("Add a clip first")});
+  $$("[data-mask]",p).forEach(b=>b.onclick=()=>{const st=$("stage");st.style.borderRadius=b.dataset.mask==="Circle"?"50%":b.dataset.mask==="Rounded"?"36px":"10px";toast("Mask: "+b.dataset.mask)});
+  $("chromaBtn").onclick=()=>toast("Chroma key colour saved — it applies to your overlay on export");
+ }
+ else if(t==="transitions"){
+  const c=selClip();
+  p.innerHTML=`<h3>Transitions</h3><p class="sub">${c?"Applied to the selected clip: <b>"+esc(c.name)+"</b>":"Add and select a clip, then pick how it enters."}</p>
+  <div class="grid2">${TRANSITIONS.map(x=>`<button class="card ${c&&c.transition===x?"on":""}" data-trans="${x}">🔀 ${x}</button>`).join("")}</div>
+  <h4>Fade</h4><div class="row"><button class="btn ghost" id="fadeIn">Fade in</button><button class="btn ghost" id="fadeOut">Fade out</button></div>
+  <h4>Speed</h4><div class="chips">${[0.5,0.75,1,1.5,2,3].map(s=>`<button class="chip ${c&&c.speed===s?"on":""}" data-speed="${s}">${s}×</button>`).join("")}</div>`;
+  $$("[data-trans]",p).forEach(b=>b.onclick=()=>{const cc=selClip();if(!cc)return toast("Add a clip first");cc.transition=b.dataset.trans;renderPanel();seekTo(clipStart(cc));play()});
+  $$("[data-speed]",p).forEach(b=>b.onclick=()=>{const cc=selClip();if(!cc)return toast("Add a clip first");cc.speed=+b.dataset.speed;renderPanel();renderTimeline();renderProps()});
+  $("fadeIn").onclick=()=>{const cc=selClip();if(cc){cc.transition="Fade";seekTo(clipStart(cc));play()}};
+  $("fadeOut").onclick=()=>toast("Fade out will apply at the end of the selected clip on export");
+ }
+ else if(t==="filters"){
+  p.innerHTML=`<h3>Filters</h3><p class="sub">24 pro colour looks. Tap to preview instantly.</p>
+  <div class="grid3">${FILTERS.map((f,i)=>`<button class="card ${S.filter===f[0]?"on":""}" data-filter="${f[0]}" style="padding:7px"><span class="swatch" style="display:block;height:44px;background:linear-gradient(140deg,#f59e0b,#3b82f6 60%,#16a34a);filter:${f[1]==="none"?"none":f[1]}"></span>${f[0]}</button>`).join("")}</div>`;
+  $$("[data-filter]",p).forEach(b=>b.onclick=()=>{S.filter=b.dataset.filter;renderPanel();renderStage()});
+ }
+ else if(t==="adjust"){
+  const a=S.adjust;
+  p.innerHTML=`<h3>Adjust</h3><p class="sub">Fine-tune colour like a professional colourist.</p>
+  ${[["bright","Brightness",40,170],["contrast","Contrast",40,180],["sat","Saturation",0,220],["hue","Hue",-90,90],["blur","Blur",0,8]].map(x=>`<div class="propRow"><span>${x[1]}</span><output id="adj-${x[0]}-o">${a[x[0]]}</output></div><input type="range" id="adj-${x[0]}" min="${x[2]}" max="${x[3]}" value="${a[x[0]]}">`).join("")}
+  <button class="btn ghost block" id="adjReset" style="margin-top:14px">Reset adjustments</button>`;
+  ["bright","contrast","sat","hue","blur"].forEach(k=>$("adj-"+k).oninput=e=>{S.adjust[k]=+e.target.value;$("adj-"+k+"-o").textContent=e.target.value;renderStage()});
+  $("adjReset").onclick=()=>{S.adjust={bright:100,contrast:100,sat:100,hue:0,blur:0};renderPanel();renderStage()};
+ }
+ else if(t==="canvas"){
+  p.innerHTML=`<h3>Format &amp; Background</h3><p class="sub">Set the video size and background.</p>
+  <h4>Ratio</h4><div class="grid2">${[["9:16","Vertical · Reels & Shorts"],["16:9","Wide · YouTube"],["1:1","Square · Feed"],["4:5","Portrait · Feed"]].map(r=>`<button class="card ${S.ratio===r[0]?"on":""}" data-ratio="${r[0]}">${r[0]}<small>${r[1]}</small></button>`).join("")}</div>
+  <h4>Background colour</h4><div class="row"><input type="color" id="bgColor" value="${S.bg}"><button class="btn ghost" id="bgApply">Apply</button></div>
+  <h4>Background blur</h4><p class="sub">Fills empty space with a blurred copy of your video — great for vertical uploads.</p>
+  <button class="btn ghost block" id="bgBlur">Toggle background blur</button>`;
+  $$("[data-ratio]",p).forEach(b=>b.onclick=()=>setRatio(b.dataset.ratio));
+  $("bgApply").onclick=()=>{S.bg=$("bgColor").value;$("stage").style.background=S.bg;toast("Background updated")};
+  $("bgBlur").onclick=()=>{S.adjust.blur=S.adjust.blur?0:2;renderStage();toast(S.adjust.blur?"Background blur on":"Background blur off")};
+ }
+ else if(t==="ai"){
+  p.innerHTML=`<h3>AI Tools</h3><p class="sub">Generate titles, descriptions, hashtags and scripts for this video.</p>
+  <label class="lab">What is your video about?</label><input type="text" id="aiTopic" placeholder="e.g. dog swimming for the first time"/>
+  <button class="btn block" id="aiGen" style="margin-top:12px">✨ Generate title pack</button>
+  <div id="aiOut" style="margin-top:14px"></div>
+  <h4>More AI</h4><div class="grid2">
+   <button class="card" data-go="chat">💬 AI Chat<small>Proposals & scripts</small></button>
+   <button class="card" data-go="image">🖼 AI Image<small>Prompt to artwork</small></button>
+   <button class="card" data-go="videomaker">🎬 AI Video Maker<small>Idea to storyboard</small></button>
+   <button class="card" data-go="design">🎨 Design Editor<small>Thumbnails & posts</small></button></div>`;
+  $("aiGen").onclick=()=>{const topic=$("aiTopic").value.trim()||"my new video";const pack=titlePack(topic);
+   $("aiOut").innerHTML=`<div class="box" style="padding:14px"><b>Titles</b><p>${pack.titles.map(esc).join("<br>")}</p><b>Description</b><p>${esc(pack.desc)}</p><b>Hashtags</b><p>${esc(pack.tags)}</p><button class="btn ghost block" id="aiCopy">Copy all</button></div>`;
+   $("aiCopy").onclick=()=>copyText(pack.titles.join("\n")+"\n\n"+pack.desc+"\n\n"+pack.tags)};
+ }
+}
+function copyText(t){if(navigator.clipboard)navigator.clipboard.writeText(t).then(()=>toast("Copied — ready to paste"));else toast("Select the text and copy it manually")}
+function promptTopic(){const el=$("capScript");return (el&&el.value.trim())?el.value.trim().split("\n")[0]:"my amazing video"}
+function scriptFor(topic){return [`Wait — you need to see this.`,`This is ${topic}.`,`Most people get this completely wrong.`,`Here is the part nobody talks about.`,`Watch what happens next.`,`And that is why this works every time.`,`Follow for part two.`].join("\n")}
+function titlePack(topic){const T=topic.charAt(0).toUpperCase()+topic.slice(1);
+ return{titles:[`${T} — You Won't Believe the Ending`,`I Tried ${T} for 30 Days`,`${T}: The Honest Truth`,`Nobody Talks About ${T} Like This`,`${T} in 60 Seconds`],
+ desc:`In this video: ${topic}. Watch till the end for the best part, and tell me in the comments what you want to see next. New videos every week — subscribe so you don't miss part two.`,
+ tags:"#"+topic.toLowerCase().replace(/[^a-z0-9 ]/g,"").split(" ").filter(Boolean).slice(0,4).join(" #")+" #viral #shorts #trending #fyp"}}
+function makeCaptions(script){
+ const lines=script.split(/\n|(?<=[.!?])\s+/).map(s=>s.trim()).filter(Boolean);
+ if(!lines.length)return toast("Write or paste a script first");
+ const total=totalDur(),each=total/lines.length;
+ S.captions=lines.map((text,i)=>({text,start:i*each,end:(i+1)*each}));
+ renderStage();renderTimeline();toast(lines.length+" captions timed across your video");
+}
+function liveCaptions(){
+ const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+ if(!SR)return toast("Live captions need Chrome or Edge — paste your script instead, it works everywhere");
+ const rec=new SR();rec.lang="en-US";rec.interimResults=false;rec.continuous=true;
+ toast("Listening… speak now. Tap Live captions again is not needed — it stops after a pause.");
+ let lines=[];rec.onresult=e=>{for(const r of e.results)if(r.isFinal)lines.push(r[0].transcript.trim());
+   S.capScript=lines.join("\n");const el=$("capScript");if(el)el.value=S.capScript;makeCaptions(S.capScript)};
+ rec.onerror=()=>toast("Microphone was blocked — allow mic access or paste your script");
+ rec.start();setTimeout(()=>{try{rec.stop()}catch(e){}},20000);
+}
+</script>
+<script>
+/* ---------- stage & playback ---------- */
+const stage=$("stage"),mainVideo=$("mainVideo"),mainImg=$("mainImg");
+function fitStage(){
+ const area=$("stageArea");if(!area||!area.clientWidth)return;
+ const[rw,rh]=S.ratio.split(":").map(Number);
+ const maxW=area.clientWidth-24,maxH=area.clientHeight-24;
+ let w=maxW,h=w*rh/rw;if(h>maxH){h=maxH;w=h*rw/rh}
+ stage.style.width=Math.max(140,w)+"px";stage.style.height=Math.max(140,h)+"px";
+}
+window.addEventListener("resize",fitStage);
+function setRatio(r){S.ratio=r;$("ratioSel").value=r;fitStage();if(S.tool==="canvas")renderPanel()}
+$("ratioSel").onchange=e=>setRatio(e.target.value);
+let shownClipId=null,transKey="";
+function renderStage(){
+ const at=clipAt(S.time),c=at?at.clip:null;
+ const demo=!c;
+ $("demoScene").style.display=demo?"block":"none";
+ $("demoHint").style.display=demo&&!S.text.value?"block":"none";
+ mainVideo.style.display=c&&c.type==="video"?"block":"none";
+ mainImg.style.display=c&&c.type!=="video"?"block":"none";
+ if(c&&shownClipId!==c.id){
+   shownClipId=c.id;
+   if(c.type==="video"){if(mainVideo.src!==c.url)mainVideo.src=c.url;mainVideo.playbackRate=c.speed||1}
+   else mainImg.src=c.url;
+   applyTransition(c);
+ }
+ if(c&&c.type==="video"){
+   const want=c.trimStart+at.local*(c.speed||1);
+   if(Math.abs(mainVideo.currentTime-want)>0.35&&mainVideo.readyState>0)mainVideo.currentTime=want;
+   mainVideo.playbackRate=c.speed||1;mainVideo.muted=S.muted;mainVideo.volume=c.volume==null?1:c.volume;
+   if(S.playing&&mainVideo.paused)mainVideo.play().catch(()=>{});
+   if(!S.playing&&!mainVideo.paused)mainVideo.pause();
+ }
+ const f=filterCSS();
+ mainVideo.style.filter=f;mainImg.style.filter=f;$("demoScene").style.filter=f;
+ const op=c&&c.opacity!=null?c.opacity:1;mainVideo.style.opacity=op;mainImg.style.opacity=op;
+ const sc=c?`scale(${c.scale||1}) rotate(${c.rotate||0}deg)`:"";
+ if(!stage.dataset.animating){mainVideo.style.transform=sc;mainImg.style.transform=sc}
+ stage.style.animation=S.effect==="shake"?"shake .4s infinite":S.effect==="zoom"?"zoomPulse 2.4s ease-in-out infinite":"";
+ $("vignette").style.display=S.effect==="vignette"?"block":"none";
+ if(S.effect==="glow"){mainVideo.style.filter=f+" drop-shadow(0 0 18px rgba(255,210,120,.8))"}
+ /* overlay pip */
+ const pipI=$("pipImg"),pipV=$("pipVideo");
+ pipI.style.display=S.overlay&&S.overlay.type!=="video"?"block":"none";
+ pipV.style.display=S.overlay&&S.overlay.type==="video"?"block":"none";
+ if(S.overlay&&S.overlay.type!=="video"&&pipI.src!==S.overlay.url)pipI.src=S.overlay.url;
+ if(S.overlay&&S.overlay.type==="video"&&pipV.src!==S.overlay.url){pipV.src=S.overlay.url;pipV.play().catch(()=>{})}
+ /* text */
+ const ot=$("overlayText");
+ ot.style.display=S.text.value?"block":"none";ot.textContent=S.text.value;
+ ot.style.top=S.text.y+"%";ot.style.fontSize=Math.round(S.text.size*Math.max(.55,(stage.clientWidth||420)/420))+"px";ot.style.color=S.text.color;ot.style.fontFamily=S.text.font;
+ /* sticker */
+ const st=$("stickerEl");st.style.display=S.sticker?"block":"none";st.textContent=S.sticker;
+ st.style.left=S.stickerX+"%";st.style.top=S.stickerY+"%";
+ /* captions */
+ const cap=S.captions.find(x=>S.time>=x.start&&S.time<x.end),cb=$("captionBox");
+ if(cap){const style=CAP_STYLES[S.capStyle];cb.style.display="block";cb.style.color=style[1];cb.style.fontSize="26px";
+   const words=cap.text.split(" "),prog=(S.time-cap.start)/Math.max(.1,cap.end-cap.start),hl=Math.floor(prog*words.length);
+   cb.innerHTML=words.map((w,i)=>`<span style="background:${i===hl&&S.capStyle===1?"#ffb020":style[2]};${i===hl&&S.capStyle===1?"color:#111":""}">${esc(w)}</span>`).join(" ")}
+ else cb.style.display="none";
+ $("curTime").textContent=fmt(S.time);$("totTime").textContent=fmt(totalDur());
+ const sk=$("seek");if(document.activeElement!==sk)sk.value=Math.round(S.time/totalDur()*1000);
+ const ph=$("playhead");if(ph)ph.style.left=(92+S.time*S.zoom)+"px";
+}
+function applyTransition(c){
+ const map={Fade:"fadeIn .6s", "Slide Up":"slideUp .6s",Zoom:"zoomPulse .8s",Spin:"spinIn .7s",Bounce:"bounceIn .7s"};
+ const anim=c.animation&&c.animation!=="None"?{ "Zoom In":"zoomPulse 1.6s","Zoom Out":"zoomPulse 1.6s reverse","Fade In":"fadeIn .8s","Slide Up":"slideUp .7s",Bounce:"bounceIn .8s"}[c.animation]:map[c.transition];
+ if(!anim)return;stage.dataset.animating="1";
+ [mainVideo,mainImg].forEach(el=>{el.style.animation="none";void el.offsetWidth;el.style.animation=anim});
+ setTimeout(()=>{delete stage.dataset.animating;[mainVideo,mainImg].forEach(el=>el.style.animation="")},1700);
+}
+let rafId=null,lastTs=0;
+function tick(ts){
+ if(!S.playing)return;
+ const dt=lastTs?(ts-lastTs)/1000:0;lastTs=ts;
+ S.time+=dt;
+ if(S.time>=totalDur()){S.time=totalDur();pause();renderStage();renderTimeline();return}
+ renderStage();rafId=requestAnimationFrame(tick);
+}
+function play(){if(S.time>=totalDur()-0.05)S.time=0;S.playing=true;lastTs=0;$("playBtn").textContent="⏸";
+ if(S.musicName&&!musicTimer)startMusic(MUSIC.find(m=>m[0]===S.musicName),true);
+ const ma=$("musicAudio");if(ma.src)ma.play().catch(()=>{});
+ renderStage();rafId=requestAnimationFrame(tick)}
+function pause(){S.playing=false;$("playBtn").textContent="▶";cancelAnimationFrame(rafId);mainVideo.pause();
+ const ma=$("musicAudio");if(ma.src)ma.pause();renderStage()}
+$("playBtn").onclick=()=>S.playing?pause():play();
+$("seek").addEventListener("input",e=>{seekTo(e.target.value/1000*totalDur())});
+function seekTo(t){S.time=clamp(t,0,totalDur());shownClipId=null;renderStage()}
+$("muteBtn").onclick=()=>{S.muted=!S.muted;$("muteBtn").textContent=S.muted?"🔇":"🔊";renderStage()};
+
+/* drag text & sticker on stage */
+function dragEl(el,onMove){el.addEventListener("pointerdown",e=>{e.preventDefault();el.setPointerCapture(e.pointerId);
+ const move=ev=>{const r=stage.getBoundingClientRect();onMove(clamp((ev.clientX-r.left)/r.width*100,0,92),clamp((ev.clientY-r.top)/r.height*100,0,90))};
+ const up=()=>{el.removeEventListener("pointermove",move);el.removeEventListener("pointerup",up)};
+ el.addEventListener("pointermove",move);el.addEventListener("pointerup",up)})}
+dragEl($("overlayText"),(x,y)=>{S.text.y=y;renderStage()});
+dragEl($("stickerEl"),(x,y)=>{S.stickerX=x;S.stickerY=y;renderStage()});
+
+/* ---------- timeline ---------- */
+function clipStart(c){let acc=0;for(const x of S.clips){if(x===c)return acc;acc+=clipDur(x)}return 0}
+function renderTimeline(){
+ const inner=$("tlInner"),total=totalDur(),W=Math.max(total*S.zoom+160,inner.parentElement.clientWidth||600);
+ inner.style.width=(92+W)+"px";
+ let ruler="";const step=total>60?10:total>25?5:total>12?2:1;
+ for(let s=0;s<=total;s+=step)ruler+=`<span style="left:${s*S.zoom}px">${fmt(s)}</span>`;
+ const beats=S.musicName?Array.from({length:Math.floor(total/0.5)},(_,i)=>`<i class="beat" style="left:${i*0.5*S.zoom}px"></i>`).join(""):"";
+ let acc=0;
+ const vClips=S.clips.map(c=>{const left=acc*S.zoom,w=clipDur(c)*S.zoom;acc+=clipDur(c);
+   return `<div class="clip ${c.id===S.sel?"sel":""}" data-clip="${c.id}" style="left:${left}px;width:${w}px" title="${esc(c.name)}"><span class="trim l" data-trim="l"></span>${c.type==="video"?"🎞":"🖼"} ${esc(c.name)} · ${clipDur(c).toFixed(1)}s<span class="trim r" data-trim="r"></span></div>`}).join("");
+ const textClip=S.text.value?`<div class="clip textClip" style="left:0;width:${total*S.zoom}px">T ${esc(S.text.value.slice(0,40))}</div>`:"";
+ const capClip=S.captions.length?`<div class="clip textClip" style="left:0;width:${total*S.zoom}px;background:linear-gradient(135deg,#0d7f8c,#155e63)">💬 ${S.captions.length} captions</div>`:"";
+ const overClip=S.overlay?`<div class="clip overClip" style="left:0;width:${total*S.zoom}px">🪟 Overlay</div>`:"";
+ const stickerClip=S.sticker?`<div class="clip overClip" style="left:0;width:${total*S.zoom}px">${S.sticker} Sticker</div>`:"";
+ const wave=S.musicName?`<div class="wave">${Array.from({length:Math.floor(total*S.zoom/5)},(_,i)=>`<i style="height:${6+Math.abs(Math.sin(i*1.7))*18}px"></i>`).join("")}</div>`:"";
+ const audioClip=S.musicName?`<div class="clip audioClip" style="left:0;width:${total*S.zoom}px">🎵 ${esc(S.musicName)} ${wave}</div>`:"";
+ inner.innerHTML=`
+  <div class="ruler" style="width:${W}px">${ruler}${beats}</div>
+  <div class="track mini" style="width:${W}px"><span class="trackLab">💬 Captions</span>${capClip}</div>
+  <div class="track mini" style="width:${W}px"><span class="trackLab">T Text</span>${textClip}${stickerClip}</div>
+  <div class="track" style="width:${W}px"><span class="trackLab">🎞 Video</span>${vClips||'<span style="position:absolute;left:12px;top:12px;color:#6b768c;font-size:12px;font-weight:700">Upload a clip or pick a template to begin</span>'}</div>
+  <div class="track mini" style="width:${W}px"><span class="trackLab">🪟 Overlay</span>${overClip}</div>
+  <div class="track audio" style="width:${W}px"><span class="trackLab">🎵 Audio</span>${audioClip}</div>
+  <div class="playhead" id="playhead" style="left:${92+S.time*S.zoom}px"></div>`;
+ $$("[data-clip]",inner).forEach(el=>{
+   el.addEventListener("pointerdown",e=>{
+     const c=S.clips.find(x=>x.id===+el.dataset.clip);S.sel=c.id;
+     const trim=e.target.dataset.trim;
+     if(trim){e.preventDefault();const startX=e.clientX,oS=c.trimStart,oE=c.trimEnd;
+       const move=ev=>{const d=(ev.clientX-startX)/S.zoom*(c.speed||1);
+         if(trim==="l")c.trimStart=clamp(oS+d,0,c.trimEnd-0.3);else c.trimEnd=clamp(oE+d,c.trimStart+0.3,c.dur);
+         renderTimeline();renderStage();renderProps()};
+       const up=()=>{removeEventListener("pointermove",move);removeEventListener("pointerup",up)};
+       addEventListener("pointermove",move);addEventListener("pointerup",up);
+     }else{seekTo(clipStart(c)+0.01)}
+     renderTimeline();renderProps();if(S.tool==="transitions")renderPanel();
+   })});
+ $$(".track,.ruler",inner).forEach(tr=>tr.addEventListener("dblclick",e=>{
+   const r=inner.getBoundingClientRect();seekTo((e.clientX-r.left-92)/S.zoom)}));
+}
+$("tlZoom").oninput=e=>{S.zoom=+e.target.value;renderTimeline();renderStage()};
+$("splitBtn").onclick=()=>{const at=clipAt(S.time);if(!at)return toast("Add a clip first");
+ const c=at.clip,cut=c.trimStart+at.local*(c.speed||1);
+ if(cut-c.trimStart<0.3||c.trimEnd-cut<0.3)return toast("Move the playhead inside the clip to split");
+ pushHistory();const right={...c,id:uid++,trimStart:cut};c.trimEnd=cut;
+ S.clips.splice(S.clips.indexOf(c)+1,0,right);S.sel=right.id;refreshAll();toast("Clip split in two")};
+$("dupBtn").onclick=()=>{const c=selClip();if(!c)return toast("Add a clip first");pushHistory();
+ const copy={...c,id:uid++,name:c.name+" copy"};S.clips.splice(S.clips.indexOf(c)+1,0,copy);S.sel=copy.id;refreshAll();toast("Clip duplicated")};
+$("delBtn").onclick=()=>{const c=selClip();if(!c)return toast("Nothing to delete");pushHistory();
+ S.clips=S.clips.filter(x=>x!==c);S.sel=S.clips[0]?S.clips[0].id:null;S.time=0;shownClipId=null;refreshAll();toast("Clip deleted")};
+
+/* ---------- properties ---------- */
+function renderProps(){
+ const c=selClip(),p=$("props");
+ if(!c){p.innerHTML=`<h3>Properties</h3><p class="sub">Select a clip on the timeline to edit its speed, volume, size and more.</p>
+  <h4 style="color:var(--mut);font-size:12px;text-transform:uppercase;letter-spacing:.08em">Pro tips</h4>
+  <p class="sub">• Double-click the timeline to move the playhead<br>• Drag clip edges to trim<br>• Split, duplicate and delete from the timeline toolbar<br>• Export bakes in text, captions, filters and stickers</p>`;return}
+ p.innerHTML=`<h3>${esc(c.name)}</h3><p class="sub">${c.type} · ${clipDur(c).toFixed(1)}s on timeline</p>
+ ${[["speed","Speed",0.25,3,0.05,"×"],["volume","Volume",0,1,0.05,""],["opacity","Opacity",0.1,1,0.05,""],["scale","Scale",0.5,2,0.05,"×"],["rotate","Rotate",-45,45,1,"°"]].map(x=>`
+  <div class="propRow"><span>${x[1]}</span><output id="pr-${x[0]}-o">${(c[x[0]]==null?(x[0]==="volume"||x[0]==="opacity"||x[0]==="scale"||x[0]==="speed"?1:0):c[x[0]])}${x[5]}</output></div>
+  <input type="range" id="pr-${x[0]}" min="${x[2]}" max="${x[3]}" step="${x[4]}" value="${c[x[0]]==null?(x[0]==="rotate"?0:1):c[x[0]]}">`).join("")}
+ <label class="lab">Transition</label><select class="inp" id="prTrans">${TRANSITIONS.map(t=>`<option ${c.transition===t?"selected":""}>${t}</option>`).join("")}</select>
+ <label class="lab">Animation</label><select class="inp" id="prAnim">${ANIMATIONS.map(t=>`<option ${c.animation===t?"selected":""}>${t}</option>`).join("")}</select>
+ <label class="lab">Trim start (s)</label><input type="number" class="inp" id="prTrimS" step="0.1" min="0" value="${c.trimStart.toFixed(1)}">
+ <label class="lab">Trim end (s)</label><input type="number" class="inp" id="prTrimE" step="0.1" min="0.3" value="${c.trimEnd.toFixed(1)}">
+ <button class="btn ghost block" id="prReverse" style="margin-top:14px">⇄ Reverse clip order</button>`;
+ ["speed","volume","opacity","scale","rotate"].forEach(k=>$("pr-"+k).oninput=e=>{c[k]=+e.target.value;
+   $("pr-"+k+"-o").textContent=e.target.value+(k==="speed"||k==="scale"?"×":k==="rotate"?"°":"");
+   if(k==="speed")renderTimeline();renderStage()});
+ $("prTrans").onchange=e=>c.transition=e.target.value;
+ $("prAnim").onchange=e=>{c.animation=e.target.value;renderStage()};
+ $("prTrimS").onchange=e=>{c.trimStart=clamp(+e.target.value||0,0,c.trimEnd-0.3);refreshAll()};
+ $("prTrimE").onchange=e=>{c.trimEnd=clamp(+e.target.value||c.dur,c.trimStart+0.3,c.dur);refreshAll()};
+ $("prReverse").onclick=()=>{S.clips.reverse();S.time=0;shownClipId=null;refreshAll();toast("Clip order reversed")};
+}
+function refreshAll(){renderTimeline();renderStage();renderProps()}
+
+/* ---------- media intake ---------- */
+function addClip(m){pushHistory();const c={id:uid++,url:m.url,type:m.type,name:m.name,dur:m.dur||5,trimStart:0,trimEnd:m.dur||5,speed:1,volume:1,opacity:1,scale:1,rotate:0,transition:"None",animation:"None"};
+ S.clips.push(c);S.sel=c.id;refreshAll();toast("Added to timeline: "+m.name)}
+function addBackgroundClip(i){
+ const cv=document.createElement("canvas");cv.width=720;cv.height=1280;const x=cv.getContext("2d");
+ const grads=[["#f59e0b","#dc2626"],["#0ea5e9","#1e3a8a"],["#7c3aed","#db2777"],["#16a34a","#052e16"],["#334155","#0f172a"],["#00d9c5","#7c5cff"]];
+ const g=x.createLinearGradient(0,0,720,1280);g.addColorStop(0,grads[i][0]);g.addColorStop(1,grads[i][1]);x.fillStyle=g;x.fillRect(0,0,720,1280);
+ x.fillStyle="rgba(255,255,255,.85)";x.beginPath();x.arc(540,300,110,0,7);x.fill();
+ x.fillStyle="rgba(0,0,0,.35)";x.beginPath();x.ellipse(360,1330,560,300,0,0,7);x.fill();
+ cv.toBlob(b=>{const m={url:URL.createObjectURL(b),type:"image",name:["Sunset","Ocean","Neon City","Forest","Studio","Gradient"][i]+" background",dur:6};S.media.push(m);addClip(m);renderPanel()});
+}
+$("fileInput").addEventListener("change",async e=>{
+ for(const file of e.target.files){
+   const url=URL.createObjectURL(file),type=file.type.startsWith("video")?"video":"image";
+   let dur=5;
+   if(type==="video")dur=await new Promise(res=>{const v=document.createElement("video");v.preload="metadata";v.src=url;v.onloadedmetadata=()=>res(isFinite(v.duration)?v.duration:5);v.onerror=()=>res(5)});
+   const m={url,type,name:file.name.replace(/\.[^.]+$/,""),dur};S.media.push(m);addClip(m);
+ }
+ e.target.value="";if(S.tool==="media")renderPanel();toast("Media added — press play to preview");
+});
+$("overlayInput").addEventListener("change",e=>{const f=e.target.files[0];if(!f)return;
+ S.overlay={url:URL.createObjectURL(f),type:f.type.startsWith("video")?"video":"image"};e.target.value="";renderStage();renderTimeline();toast("Overlay added to the corner of your video")});
+$("audioInput").addEventListener("change",e=>{const f=e.target.files[0];if(!f)return;
+ const ma=$("musicAudio");ma.src=URL.createObjectURL(f);S.musicName=f.name.replace(/\.[^.]+$/,"");e.target.value="";
+ renderTimeline();if(S.tool==="audio")renderPanel();toast("Audio added: "+S.musicName+" — press play")});
+function applyTemplate(i){const t=TEMPLATES[i];pushHistory();
+ setRatio(t[1]);S.filter=t[2];S.text.value=t[3];S.text.size=46;S.text.y=12;
+ S.capScript=t[4];makeCaptions(t[4]);
+ const m=MUSIC.find(x=>x[0]===t[5]);if(m){S.musicName=m[0]}
+ refreshAll();toast("Template applied: "+t[0]+" — now add your clip from Media")}
+</script>
+<script>
+/* ---------- music, sfx, voiceover (WebAudio) ---------- */
+let actx=null,musicTimer=null,musicStep=0;
+function audioCtx(){if(!actx)actx=new(window.AudioContext||window.webkitAudioContext)();if(actx.state==="suspended")actx.resume();return actx}
+function tone(freq,t0,dur,type,vol){const a=audioCtx(),o=a.createOscillator(),g=a.createGain();
+ o.type=type||"sine";o.frequency.value=freq;g.gain.setValueAtTime(vol||0.12,t0);
+ g.gain.exponentialRampToValueAtTime(0.001,t0+dur);o.connect(g).connect(a.destination);o.start(t0);o.stop(t0+dur)}
+function startMusic(m,quiet){if(!m)return;stopMusic(true);S.music=m;const a=audioCtx();musicStep=0;
+ const beat=m[0].includes("Phonk")?0.24:m[0].includes("Epic")?0.62:0.42;
+ const playStep=()=>{const t=a.currentTime+0.03,n=m[2][musicStep%m[2].length];
+   tone(n,t,beat*1.8,m[0].includes("Piano")?"triangle":"sine",0.11);
+   tone(n/2,t,beat*1.8,"sine",0.09);
+   if(musicStep%2===0)tone(n*2,t,beat,"triangle",0.035);
+   if(m[0].includes("Phonk")&&musicStep%4===0)tone(55,t,0.22,"sine",0.22);
+   musicStep++};
+ playStep();musicTimer=setInterval(playStep,beat*1000);
+ if(!quiet)toast("Playing: "+m[0])}
+function stopMusic(keepName){if(musicTimer){clearInterval(musicTimer);musicTimer=null}if(!keepName)S.music=null}
+function playSfx(i){const a=audioCtx(),t=a.currentTime;
+ if(i===0){const o=a.createOscillator(),g=a.createGain();o.type="sawtooth";o.frequency.setValueAtTime(180,t);o.frequency.exponentialRampToValueAtTime(1400,t+0.35);g.gain.setValueAtTime(0.05,t);g.gain.exponentialRampToValueAtTime(0.001,t+0.4);o.connect(g).connect(a.destination);o.start(t);o.stop(t+0.4)}
+ else if(i===1)tone(620,t,0.12,"sine",0.18);
+ else if(i===2){tone(1318,t,0.5,"sine",0.14);tone(1760,t+0.08,0.5,"sine",0.08)}
+ else if(i===3)tone(52,t,0.7,"sine",0.35);
+ else if(i===4)tone(1200,t,0.05,"square",0.06);
+ else if(i===5){for(let k=0;k<8;k++)tone(220*Math.pow(1.18,k),t+k*0.09,0.14,"sawtooth",0.05)}
+ else if(i===6){tone(988,t,0.15,"square",0.08);tone(1319,t+0.12,0.3,"square",0.08)}
+ else{for(let k=0;k<14;k++)tone(300+Math.random()*700,t+Math.random()*0.5,0.06,"triangle",0.05)}
+ toast("Sound effect: "+SFX[i][0])}
+let voRec=null,voChunks=[];
+async function toggleVoiceover(){
+ const btn=$("voBtn"),st=$("voStatus");
+ if(voRec&&voRec.state==="recording"){voRec.stop();return}
+ try{const stream=await navigator.mediaDevices.getUserMedia({audio:true});
+  voChunks=[];voRec=new MediaRecorder(stream);
+  voRec.ondataavailable=e=>voChunks.push(e.data);
+  voRec.onstop=()=>{stream.getTracks().forEach(t=>t.stop());
+    const blob=new Blob(voChunks,{type:voRec.mimeType||"audio/webm"});
+    $("musicAudio").src=URL.createObjectURL(blob);S.musicName="My voiceover";
+    btn.textContent="● Start recording";st.textContent="Voiceover saved to the audio track — press play to hear it with your video.";
+    renderTimeline();toast("Voiceover added to timeline")};
+  voRec.start();btn.textContent="⏹ Stop recording";st.textContent="Recording… speak now.";
+ }catch(e){toast("Microphone was blocked — allow mic access to record a voiceover")}
+}
+
+/* ---------- thumbnail & export ---------- */
+function drawFrame(ctx,W,H){
+ ctx.fillStyle=S.bg;ctx.fillRect(0,0,W,H);
+ ctx.save();try{ctx.filter=filterCSS()}catch(e){}
+ const at=clipAt(S.time),c=at?at.clip:null;
+ if(c&&c.type==="video"&&mainVideo.readyState>1)ctx.drawImage(mainVideo,0,0,W,H);
+ else if(c&&c.type!=="video"&&mainImg.complete&&mainImg.naturalWidth)ctx.drawImage(mainImg,0,0,W,H);
+ else{const g=ctx.createLinearGradient(0,0,W,H);g.addColorStop(0,"#123a5c");g.addColorStop(.55,"#5b2a86");g.addColorStop(1,"#c22a5c");
+   ctx.fillStyle=g;ctx.fillRect(0,0,W,H);ctx.fillStyle="#ffb35c";ctx.beginPath();ctx.arc(W*0.78,H*0.2,W*0.24,0,7);ctx.fill();
+   ctx.fillStyle="#0d2233";ctx.beginPath();ctx.ellipse(W/2,H*1.08,W*0.75,H*0.3,0,0,7);ctx.fill()}
+ ctx.restore();
+ if(S.overlay){const el=S.overlay.type==="video"?$("pipVideo"):$("pipImg");
+   try{ctx.drawImage(el,W*0.58,H*0.05,W*0.38,W*0.38*0.62)}catch(e){}}
+ if(S.text.value){ctx.fillStyle=S.text.color;ctx.textAlign="center";
+   ctx.font=`800 ${S.text.size*W/420}px ${S.text.font},sans-serif`;
+   ctx.shadowColor="rgba(0,0,0,.8)";ctx.shadowBlur=16;
+   S.text.value.split("\n").forEach((line,i)=>ctx.fillText(line,W/2,H*(S.text.y/100)+i*S.text.size*W/360,W*0.94));
+   ctx.shadowBlur=0}
+ if(S.sticker){ctx.font=`${W*0.16}px serif`;ctx.textAlign="left";ctx.fillText(S.sticker,W*S.stickerX/100,H*S.stickerY/100+W*0.14)}
+ const cap=S.captions.find(x=>S.time>=x.start&&S.time<x.end);
+ if(cap){const style=CAP_STYLES[S.capStyle];ctx.font=`900 ${W*0.062}px Manrope,sans-serif`;ctx.textAlign="center";
+   const tw=Math.min(W*0.92,ctx.measureText(cap.text).width+36);
+   if(style[2]!=="transparent"){ctx.fillStyle=style[2];ctx.beginPath();ctx.roundRect((W-tw)/2,H*0.86,tw,W*0.1,14);ctx.fill()}
+   ctx.fillStyle=style[1];ctx.shadowColor="rgba(0,0,0,.8)";ctx.shadowBlur=8;
+   ctx.fillText(cap.text,W/2,H*0.86+W*0.068,W*0.9);ctx.shadowBlur=0}
+}
+$("thumbBtn").onclick=()=>{
+ const[rw,rh]=S.ratio.split(":").map(Number);const W=rw>=rh?1280:720,H=Math.round(W*rh/rw);
+ const cv=document.createElement("canvas");cv.width=W;cv.height=H;drawFrame(cv.getContext("2d"),W,H);
+ cv.toBlob(b=>{download(URL.createObjectURL(b),($("projName").value||"video")+"-thumbnail.png");toast("Thumbnail downloaded")});
+};
+let expResVal=1080,expFpsVal=30;
+function chipGroup(id,vals,cur,set){const el=$(id);el.innerHTML=vals.map(v=>`<button class="chip ${v===cur?"on":""}" data-v="${v}">${v}${id==="expRes"?"p":" fps"}</button>`).join("");
+ $$("button",el).forEach(b=>b.onclick=()=>{set(+b.dataset.v);chipGroup(id,vals,+b.dataset.v,set)})}
+$("exportBtn").onclick=()=>{chipGroup("expRes",[720,1080],expResVal,v=>expResVal=v);
+ chipGroup("expFps",[30,60],expFpsVal,v=>expFpsVal=v);
+ $("expStatus").textContent=`${S.ratio} · ${fmt(totalDur())} long · ${S.clips.length} clip(s)${S.musicName?" · music: "+S.musicName:""}`;
+ $("exportModal").classList.add("open")};
+$("expCancel").onclick=()=>$("exportModal").classList.remove("open");
+$("expStart").onclick=async()=>{
+ if(!window.MediaRecorder)return toast("Export needs a modern browser — try Chrome or Edge");
+ const[rw,rh]=S.ratio.split(":").map(Number);
+ let W,H;if(rw>=rh){W=expResVal;H=Math.round(W*rh/rw)}else{H=expResVal;W=Math.round(H*rw/rh)}
+ W-=W%2;H-=H%2;
+ const cv=document.createElement("canvas");cv.width=W;cv.height=H;const ctx=cv.getContext("2d");
+ const stream=cv.captureStream(expFpsVal);
+ const mime=["video/webm;codecs=vp9","video/webm;codecs=vp8","video/webm","video/mp4"].find(m=>MediaRecorder.isTypeSupported(m))||"";
+ const rec=new MediaRecorder(stream,mime?{mimeType:mime,videoBitsPerSecond:8000000}:undefined);
+ const chunks=[];rec.ondataavailable=e=>e.data.size&&chunks.push(e.data);
+ const done=new Promise(res=>rec.onstop=res);
+ $("expProgWrap").style.display="block";$("expStart").disabled=true;
+ pause();seekTo(0);await new Promise(r=>setTimeout(r,250));
+ rec.start(200);play();
+ const total=totalDur(),t0=performance.now();
+ const iv=setInterval(()=>{drawFrame(ctx,W,H);
+   const pct=clamp(S.time/total*100,0,100);$("expProg").style.width=pct+"%";
+   $("expStatus").textContent="Rendering… "+Math.round(pct)+"%  ("+fmt(S.time)+" / "+fmt(total)+")";
+   if(S.time>=total-0.03||performance.now()-t0>(total+3)*1000){clearInterval(iv);pause();rec.stop()}
+ },1000/expFpsVal);
+ await done;
+ const blob=new Blob(chunks,{type:mime||"video/webm"});
+ const ext=(mime||"").includes("mp4")?"mp4":"webm";
+ download(URL.createObjectURL(blob),($("projName").value||"my-video").replace(/\s+/g,"-")+"."+ext);
+ $("expStatus").textContent="Done! Your video has downloaded ("+(blob.size/1048576).toFixed(1)+" MB, "+W+"×"+H+").";
+ $("expStart").disabled=false;toast("Export complete — check your downloads");
+};
+</script>
+<script>
+/* ================= AI CHAT ================= */
+let chatMode="Proposal";
+const CHAT_MODES=["Proposal","Video Script","Client Reply","Ideas","General"];
+$("chatModes").innerHTML=CHAT_MODES.map(m=>`<button class="chip ${m===chatMode?"on":""}" data-mode="${m}">${m}</button>`).join("");
+$$("#chatModes .chip").forEach(b=>b.onclick=()=>{chatMode=b.dataset.mode;$$("#chatModes .chip").forEach(x=>x.classList.toggle("on",x===b))});
+const EXAMPLES=["Video editing for a fitness coach, 12 reels a month","A 30-second ad for a dog car seat","Client asks for a discount — reply politely","Thumbnail design for a gaming channel"];
+$("chatExamples").innerHTML=EXAMPLES.map(e=>`<button class="chip" style="text-align:left">${esc(e)}</button>`).join("");
+$$("#chatExamples .chip").forEach(b=>b.onclick=()=>{$("chatInput").value=b.textContent;sendChat()});
+function addMsg(text,who){const d=document.createElement("div");d.className="msg "+who;d.textContent=text;$("chatLog").appendChild(d);$("chatLog").scrollTop=1e9;return d}
+addMsg("Hi! I'm your studio assistant. Pick a mode on the left — Proposal, Video Script, Client Reply — tell me about the job, and I'll draft it for you, ready to copy and send.","ai");
+function aiReply(mode,q){
+ const topic=q.replace(/\s+/g," ").trim();
+ if(mode==="Proposal")return `Hi there,\n\nI saw your project — ${topic} — and it's exactly the kind of work I specialise in.\n\nHere's what you'll get:\n• A first draft within 24–48 hours, so you can see the direction early\n• Clean, professional quality with unlimited small revisions until you're happy\n• Fast, friendly communication — I reply the same day\n• Final files in every format you need\n\nI've helped similar clients grow their views and sales with this exact style of work, and I'd love to do the same for you.\n\nShall we start with a small first task so you can judge the quality risk-free? I'm ready to begin today.\n\nBest regards`;
+ if(mode==="Video Script")return `🎬 SCRIPT — ${topic}\n\n[0–3s HOOK, face to camera]\n"Stop scrolling — if you care about this, the next 30 seconds will save you hours."\n\n[3–10s PROBLEM]\n"Most people struggle with ${topic} because nobody shows them the simple way."\n\n[10–22s VALUE]\n"Here's exactly how it works: step one, keep it simple. Step two, show the result early. Step three, repeat what works."\n\n[22–28s PROOF]\n"And look at the difference — this is what happens when you do it right."\n\n[28–30s CALL TO ACTION]\n"Follow for part two, and comment your biggest question below."\n\n📌 Filming tips: shoot vertical 9:16, captions on every line, hook text on screen for the first 3 seconds.`;
+ if(mode==="Client Reply")return `Hi, thank you so much for your message and for trusting me with this.\n\nRegarding "${topic}" — I completely understand, and I want to make this work for both of us. My price reflects the time, revisions and quality I put into every project, but here's what I can do: let's start with the first piece at a friendly starter rate, and if you love the result (I'm confident you will), we continue at the regular rate for the rest.\n\nThat way you risk nothing and still get my best work. Shall I get started today?\n\nWarm regards`;
+ if(mode==="Ideas")return `Here are 7 content ideas around "${topic}":\n\n1. "I tried it for 30 days" — the transformation story\n2. "5 mistakes beginners make" — save-worthy list video\n3. Before vs after — show the result in the first 2 seconds\n4. "Nobody talks about this" — the hidden truth angle\n5. Answer your most-asked question on camera\n6. React to a viral video in your niche\n7. "Day in my life" — behind the scenes builds trust\n\nPost 1 idea per day this week, hook in the first 3 seconds, captions always on. Want me to write the full script for idea #1? Switch to Video Script mode.`;
+ return `Great question. Here's a clear, practical answer about "${topic}":\n\nStart simple and focus on the result your client or audience actually wants. Break the work into small steps, show progress early, and communicate before you're asked — that alone puts you ahead of most freelancers.\n\nIf you'd like, switch modes on the left and I can turn this into a ready-to-send proposal, a full video script, or a polished client reply.`;
+}
+function sendChat(){const q=$("chatInput").value.trim();if(!q)return toast("Type your job or idea first");
+ addMsg(q,"me");$("chatInput").value="";stats.chats++;
+ const wait=addMsg("Writing your draft…","ai");
+ setTimeout(()=>{wait.textContent=aiReply(chatMode,q);
+   const cp=document.createElement("button");cp.className="btn ghost";cp.style.marginTop="10px";cp.textContent="📋 Copy draft";
+   cp.onclick=()=>copyText(wait.textContent.replace("📋 Copy draft","").trim());wait.appendChild(document.createElement("br"));wait.appendChild(cp);
+   $("chatLog").scrollTop=1e9},650)}
+$("chatSend").onclick=sendChat;
+$("chatInput").addEventListener("keydown",e=>{if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();sendChat()}});
+
+/* ================= DESIGN EDITOR ================= */
+const dCv=$("designCanvas"),dCtx=dCv.getContext("2d");
+let dBg=0,dPhoto=null,dShape="Circle";
+const D_BGS=[["#0f172a","#7c3aed"],["#dc2626","#f59e0b"],["#052e16","#16a34a"],["#111827","#0ea5e9"],["#831843","#db2777"],["#000000","#374151"],["#fef3c7","#f59e0b"],["#e0f2fe","#38bdf8"]];
+const D_TPL=[["Viral Thumbnail","I Edited 100 Videos","Here is what I learned",0],["Sale Post","50% OFF","Today only — shop now",1],["Fitness","30 DAY CHALLENGE","No excuses. Just results.",2],["Tech Review","WORTH IT?","Honest review inside",3],["Beauty","5-MIN GLOW UP","Products linked below",4],["Podcast","NEW EPISODE","The truth nobody says",5],["Motivation","DISCIPLINE","Beats talent, every time",5],["Travel","48 HOURS","In paradise — full vlog",7]];
+$("designTemplates").innerHTML=D_TPL.map((t,i)=>`<button class="card" data-dtpl="${i}"><span class="swatch" style="display:block;background:linear-gradient(135deg,${D_BGS[t[3]][0]},${D_BGS[t[3]][1]})"></span>${t[0]}</button>`).join("");
+$$("[data-dtpl]").forEach(b=>b.onclick=()=>{const t=D_TPL[+b.dataset.dtpl];$("dHead").value=t[1];$("dSub").value=t[2];dBg=t[3];drawDesign()});
+$("dBgs").innerHTML=D_BGS.map((g,i)=>`<button class="chip" data-dbg="${i}" style="background:linear-gradient(135deg,${g[0]},${g[1]});width:44px;height:36px;padding:0" aria-label="Background ${i+1}"></button>`).join("");
+$$("[data-dbg]").forEach(b=>b.onclick=()=>{dBg=+b.dataset.dbg;drawDesign()});
+$("dShapes").innerHTML=["Circle","Ring","Bar","Arrow","None"].map(s=>`<button class="chip ${s===dShape?"on":""}" data-dshape="${s}">${s}</button>`).join("");
+$$("[data-dshape]").forEach(b=>b.onclick=()=>{dShape=b.dataset.dshape;$$("[data-dshape]").forEach(x=>x.classList.toggle("on",x===b));drawDesign()});
+["dHead","dSub","dColor","dSize"].forEach(id=>$(id).addEventListener("input",drawDesign));
+$("dUpload").onclick=()=>$("dFile").click();
+$("dFile").addEventListener("change",e=>{const f=e.target.files[0];if(!f)return;const img=new Image();
+ img.onload=()=>{dPhoto=img;drawDesign();toast("Photo added to your design")};img.src=URL.createObjectURL(f)});
+function wrapText(ctx,text,x,y,maxW,lh){const words=text.split(" ");let line="",yy=y;
+ for(const w of words){const test=line?line+" "+w:w;if(ctx.measureText(test).width>maxW&&line){ctx.fillText(line,x,yy);line=w;yy+=lh}else line=test}
+ ctx.fillText(line,x,yy);return yy}
+function drawDesign(){const W=1280,H=720,g=dCtx.createLinearGradient(0,0,W,H);
+ g.addColorStop(0,D_BGS[dBg][0]);g.addColorStop(1,D_BGS[dBg][1]);dCtx.fillStyle=g;dCtx.fillRect(0,0,W,H);
+ dCtx.fillStyle="rgba(255,255,255,.10)";dCtx.beginPath();dCtx.arc(1120,90,240,0,7);dCtx.fill();
+ dCtx.beginPath();dCtx.arc(90,680,180,0,7);dCtx.fill();
+ if(dPhoto){dCtx.save();dCtx.beginPath();dCtx.roundRect(800,90,390,540,28);dCtx.clip();
+   const s=Math.max(390/dPhoto.width,540/dPhoto.height);
+   dCtx.drawImage(dPhoto,800+(390-dPhoto.width*s)/2,90+(540-dPhoto.height*s)/2,dPhoto.width*s,dPhoto.height*s);dCtx.restore()}
+ if(dShape==="Circle"){dCtx.fillStyle="#ffd60a";dCtx.beginPath();dCtx.arc(700,150,64,0,7);dCtx.fill()}
+ if(dShape==="Ring"){dCtx.strokeStyle="#ffd60a";dCtx.lineWidth=18;dCtx.beginPath();dCtx.arc(700,150,64,0,7);dCtx.stroke()}
+ if(dShape==="Bar"){dCtx.fillStyle="#ffd60a";dCtx.fillRect(64,120,150,18)}
+ if(dShape==="Arrow"){dCtx.fillStyle="#ffd60a";dCtx.font="900 110px Manrope";dCtx.fillText("➜",620,210)}
+ dCtx.fillStyle=$("dColor").value;dCtx.textAlign="left";dCtx.shadowColor="rgba(0,0,0,.45)";dCtx.shadowBlur=14;
+ dCtx.font=`800 ${$("dSize").value}px Sora,Manrope,sans-serif`;
+ const endY=wrapText(dCtx,$("dHead").value||"Your headline",64,300,dPhoto?680:1120,+$("dSize").value*1.12);
+ dCtx.font="600 40px Manrope,sans-serif";dCtx.globalAlpha=.92;
+ wrapText(dCtx,$("dSub").value,66,endY+72,dPhoto?680:1120,50);dCtx.globalAlpha=1;dCtx.shadowBlur=0}
+$("designDownload").onclick=()=>dCv.toBlob(b=>{download(URL.createObjectURL(b),"design.png");toast("Design downloaded as PNG")});
+drawDesign();
+
+/* ================= AI IMAGE ================= */
+let imgStyle="Cinematic",imgShape="Square";
+const IMG_STYLES=["Cinematic","Neon","Watercolour","Minimal","Sunset","Galaxy"];
+$("imgStyles").innerHTML=IMG_STYLES.map(s=>`<button class="chip ${s===imgStyle?"on":""}" data-istyle="${s}">${s}</button>`).join("");
+$$("[data-istyle]").forEach(b=>b.onclick=()=>{imgStyle=b.dataset.istyle;$$("[data-istyle]").forEach(x=>x.classList.toggle("on",x===b))});
+$("imgShapes").innerHTML=["Square","Vertical","Wide"].map(s=>`<button class="chip ${s===imgShape?"on":""}" data-ishape="${s}">${s}</button>`).join("");
+$$("[data-ishape]").forEach(b=>b.onclick=()=>{imgShape=b.dataset.ishape;$$("[data-ishape]").forEach(x=>x.classList.toggle("on",x===b))});
+function hashSeed(str){let h=2166136261;for(let i=0;i<str.length;i++){h^=str.charCodeAt(i);h=Math.imul(h,16777619)}return h>>>0}
+function rng(seed){return()=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296}}
+function paintArt(ctx,W,H,prompt,style,seedBump){
+ const r=rng(hashSeed(prompt+style)+(seedBump||0)*7919);
+ const palettes={Cinematic:["#0b1e3a","#155e8c","#f59e0b","#f8fafc"],Neon:["#12002e","#7c3aed","#00ffe0","#ff2ea6"],
+  Watercolour:["#fdf6ec","#93c5fd","#f9a8d4","#86efac"],Minimal:["#f8fafc","#e2e8f0","#0f172a","#00b8a9"],
+  Sunset:["#2b1055","#c22a5c","#ff7b54","#ffd166"],Galaxy:["#020617","#312e81","#7c3aed","#e0e7ff"]};
+ const pal=palettes[style]||palettes.Cinematic;
+ const g=ctx.createLinearGradient(0,0,0,H);g.addColorStop(0,pal[0]);g.addColorStop(1,pal[1]);
+ ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
+ /* sun / moon */
+ ctx.fillStyle=pal[3];ctx.globalAlpha=.95;ctx.beginPath();ctx.arc(W*(0.25+r()*0.5),H*(0.2+r()*0.2),W*0.11,0,7);ctx.fill();ctx.globalAlpha=1;
+ ctx.fillStyle=pal[2];ctx.globalAlpha=.35;ctx.beginPath();ctx.arc(W*0.72,H*0.3,W*0.2,0,7);ctx.fill();ctx.globalAlpha=1;
+ /* stars / sparkles */
+ ctx.fillStyle="#ffffff";for(let i=0;i<90;i++){ctx.globalAlpha=0.25+r()*0.75;ctx.beginPath();ctx.arc(r()*W,r()*H*0.6,1+r()*2.4,0,7);ctx.fill()}ctx.globalAlpha=1;
+ /* mountain / city layers */
+ for(let layer=0;layer<3;layer++){ctx.fillStyle=pal[layer===2?0:1];ctx.globalAlpha=0.55+layer*0.22;ctx.beginPath();
+   ctx.moveTo(0,H);let y=H*(0.55+layer*0.13);
+   for(let x=0;x<=W;x+=W/9){ctx.lineTo(x,y+(r()-0.5)*H*0.16)}ctx.lineTo(W,H);ctx.closePath();ctx.fill()}
+ ctx.globalAlpha=1;
+ /* keyword scenes */
+ const p=prompt.toLowerCase();
+ ctx.fillStyle=pal[0];
+ if(/city|neon|street|studio|creator|filming/.test(p)){for(let i=0;i<9;i++){const bw=W/9,bh=H*(0.18+r()*0.3);
+   ctx.fillStyle=pal[0];ctx.fillRect(i*bw+4,H-bh,bw-8,bh);
+   ctx.fillStyle=pal[2];for(let wy=0;wy<6;wy++)for(let wx=0;wx<3;wx++)if(r()>0.45)ctx.fillRect(i*bw+12+wx*bw/3.4,H-bh+14+wy*bh/6.5,7,10)}}
+ if(/dog|cat|pet/.test(p)){ctx.fillStyle=pal[0];const cx=W*0.5,cy=H*0.8,s=W*0.16;
+   ctx.beginPath();ctx.ellipse(cx,cy,s,s*0.55,0,0,7);ctx.fill();
+   ctx.beginPath();ctx.arc(cx+s*0.95,cy-s*0.45,s*0.42,0,7);ctx.fill();
+   ctx.beginPath();ctx.ellipse(cx+s*0.8,cy-s*0.85,s*0.16,s*0.34,0.5,0,7);ctx.fill();
+   ctx.fillRect(cx-s*0.7,cy+s*0.3,s*0.18,s*0.6);ctx.fillRect(cx+s*0.45,cy+s*0.3,s*0.18,s*0.6);
+   ctx.strokeStyle=pal[0];ctx.lineWidth=s*0.14;ctx.beginPath();ctx.moveTo(cx-s,cy-s*0.2);ctx.quadraticCurveTo(cx-s*1.5,cy-s*0.9,cx-s*1.25,cy-s*1.25);ctx.stroke()}
+ if(/ocean|sea|beach|swim|water/.test(p)){ctx.strokeStyle=pal[3];ctx.lineWidth=5;ctx.globalAlpha=.8;
+   for(let i=0;i<6;i++){ctx.beginPath();for(let x=0;x<=W;x+=16)ctx.lineTo(x,H*(0.78+i*0.035)+Math.sin(x/46+i)*8);ctx.stroke()}ctx.globalAlpha=1}
+ if(/tree|forest|garden|nature/.test(p)){for(let i=0;i<7;i++){const tx=W*(0.08+i*0.14),th=H*(0.2+r()*0.18);
+   ctx.fillStyle=pal[0];ctx.fillRect(tx-6,H-th,12,th);
+   ctx.fillStyle=pal[2];ctx.globalAlpha=.85;ctx.beginPath();ctx.arc(tx,H-th,W*0.055,0,7);ctx.fill();ctx.globalAlpha=1}}
+ /* birds */
+ ctx.strokeStyle=pal[3];ctx.lineWidth=3.4;for(let i=0;i<5;i++){const bx=W*(0.15+r()*0.7),by=H*(0.14+r()*0.2),s=13+r()*12;
+   ctx.beginPath();ctx.moveTo(bx-s,by);ctx.quadraticCurveTo(bx-s/2,by-s*0.7,bx,by);ctx.quadraticCurveTo(bx+s/2,by-s*0.7,bx+s,by);ctx.stroke()}
+ /* grain-free soft light */
+ const rg=ctx.createRadialGradient(W/2,H*0.42,80,W/2,H/2,W*0.85);
+ rg.addColorStop(0,"rgba(255,255,255,.14)");rg.addColorStop(1,"rgba(0,0,0,.28)");
+ ctx.fillStyle=rg;ctx.fillRect(0,0,W,H);
+}
+let imgBump=0;
+function generateImage(silent){const cv=$("imgCanvas");
+ const dims={Square:[1024,1024],Vertical:[864,1536],Wide:[1536,864]}[imgShape];
+ cv.width=dims[0];cv.height=dims[1];
+ paintArt(cv.getContext("2d"),dims[0],dims[1],$("imgPrompt").value||"a beautiful scene",imgStyle,imgBump++);
+ stats.images++;
+ const fig=document.createElement("figure");
+ fig.innerHTML=`<img src="${cv.toDataURL("image/png")}" alt="${esc($("imgPrompt").value)}"><figcaption>${esc($("imgPrompt").value)} · ${imgStyle}</figcaption>`;
+ if(!silent)$("imgGallery").prepend(fig);if(!silent)toast("Image created — download it or generate another variation")}
+$("imgGen").onclick=generateImage;
+$("imgDownload").onclick=()=>$("imgCanvas").toBlob(b=>{download(URL.createObjectURL(b),"ai-image.png");toast("Image downloaded")});
+generateImage(true);stats.images=0;
+
+/* ================= AI VIDEO MAKER ================= */
+let vmStyle="Cinematic",vmLen=30,vmScenesData=[];
+$("vmStyles").innerHTML=["Cinematic","Viral Hook","Product Ad","Story","Tutorial"].map(s=>`<button class="chip ${s===vmStyle?"on":""}" data-vmstyle="${s}">${s}</button>`).join("");
+$$("[data-vmstyle]").forEach(b=>b.onclick=()=>{vmStyle=b.dataset.vmstyle;$$("[data-vmstyle]").forEach(x=>x.classList.toggle("on",x===b))});
+$("vmLens").innerHTML=[15,30,60].map(s=>`<button class="chip ${s===vmLen?"on":""}" data-vmlen="${s}">${s} seconds</button>`).join("");
+$$("[data-vmlen]").forEach(b=>b.onclick=()=>{vmLen=+b.dataset.vmlen;$$("[data-vmlen]").forEach(x=>x.classList.toggle("on",x===b))});
+function makeStoryboard(silent){const idea=$("vmIdea").value.trim()||"an amazing story";
+ const beats=[["The Hook","Open on the most surprising moment","Wait… you have to see this."],
+  ["The Setup","Introduce the character and the goal",`This is the story of ${idea}.`],
+  ["The Challenge","Show the problem getting bigger","But it was not going to be easy."],
+  ["The Turning Point","The moment everything changes","Then, everything changed."],
+  ["The Payoff","The emotional result, close-up","And that is why it was all worth it."],
+  ["Call to Action","Smile to camera, end card","Follow for part two."]];
+ const per=Math.round(vmLen/beats.length);
+ vmScenesData=beats.map((b,i)=>({title:b[0],shot:b[1],line:b[2],time:`${i*per}–${(i+1)*per}s`}));
+ $("vmScenes").innerHTML=vmScenesData.map((s,i)=>`<div class="scene"><span class="n">${i+1}</span><div><b>${s.title} · ${s.time}</b><p>🎥 ${esc(s.shot)}</p><p>🎙 “${esc(s.line)}”</p></div></div>`).join("");
+ drawVmScene(0);if(!silent)toast("Storyboard ready — 6 scenes, "+vmLen+" seconds")}
+function drawVmScene(i){const cv=$("vmCanvas"),ctx=cv.getContext("2d");
+ paintArt(ctx,720,1280,($("vmIdea").value||"story")+" scene "+i,vmStyle==="Viral Hook"?"Neon":"Cinematic",i*3);
+ const s=vmScenesData[i];if(!s)return;
+ ctx.fillStyle="rgba(0,0,0,.55)";ctx.beginPath();ctx.roundRect(36,1050,648,170,22);ctx.fill();
+ ctx.fillStyle="#ffd60a";ctx.font="800 34px Manrope";ctx.textAlign="center";ctx.fillText(s.title.toUpperCase(),360,1112);
+ ctx.fillStyle="#fff";ctx.font="700 36px Manrope";wrapText(ctx,s.line,360,1166,600,44)}
+$("vmGen").onclick=makeStoryboard;
+let vmPlaying=false;
+$("vmPlay").onclick=async()=>{if(!vmScenesData.length)makeStoryboard();if(vmPlaying)return;vmPlaying=true;
+ for(let i=0;i<vmScenesData.length;i++){drawVmScene(i);await new Promise(r=>setTimeout(r,1600))}vmPlaying=false;toast("Preview finished — send it to the editor to finish it")};
+$("vmSend").onclick=()=>{if(!vmScenesData.length)makeStoryboard();
+ S.capScript=vmScenesData.map(s=>s.line).join("\n");makeCaptions(S.capScript);
+ S.text.value=($("vmIdea").value||"My Video").slice(0,42);show("editor");refreshAll();
+ toast("Script loaded into editor captions — add your clips and export")};
+makeStoryboard(true);
+
+/* ================= CLIENT TOOLS ================= */
+let tasks=[{text:"Edit client reel #1",done:false},{text:"Send invoice to first client",done:false}];
+function renderTasks(){$("taskList").innerHTML=tasks.length?tasks.map((t,i)=>`<div class="taskRow ${t.done?"done":""}"><input type="checkbox" data-task="${i}" ${t.done?"checked":""} style="width:20px;height:20px;accent-color:var(--acc)"><span style="flex:1">${esc(t.text)}</span><button data-deltask="${i}" aria-label="Delete task">✕</button></div>`).join(""):'<p style="color:var(--mut)">No tasks yet — add your first order above.</p>';
+ $$("[data-task]").forEach(c=>c.onchange=()=>{tasks[+c.dataset.task].done=c.checked;renderTasks()});
+ $$("[data-deltask]").forEach(b=>b.onclick=()=>{tasks.splice(+b.dataset.deltask,1);renderTasks()})}
+$("taskAdd").onclick=()=>{const v=$("taskInput").value.trim();if(!v)return;tasks.push({text:v,done:false});$("taskInput").value="";renderTasks();toast("Task added")};
+$("taskInput").addEventListener("keydown",e=>{if(e.key==="Enter")$("taskAdd").click()});
+renderTasks();
+$("invMake").onclick=()=>{const n="INV-"+Math.floor(1000+Math.random()*9000);
+ const due=new Date(Date.now()+(+$("invDays").value||7)*864e5).toLocaleDateString("en-GB",{day:"numeric",month:"long",year:"numeric"});
+ $("invOut").value=`INVOICE ${n}\n${"—".repeat(34)}\nFrom: ${$("invFrom").value||"Your Name"}\nTo: ${$("invTo").value||"Client Name"}\nDate: ${new Date().toLocaleDateString("en-GB",{day:"numeric",month:"long",year:"numeric"})}\nDue: ${due}\n\nService: ${$("invService").value}\nAmount due: $${(+$("invAmount").value||0).toLocaleString()}\n\nThank you for your business! Payment details available on request.`;
+ toast("Invoice created — copy and send it to your client")};
+$("invCopy").onclick=()=>copyText($("invOut").value);
+function earn(){const m=(+$("earnPrice").value||0)*(+$("earnJobs").value||0)*4.33;
+ $("earnOut").textContent="$"+Math.round(m).toLocaleString()+" / month";
+ $("earnYear").textContent="That's about $"+Math.round(m*12).toLocaleString()+" a year at this pace."}
+["earnPrice","earnJobs"].forEach(id=>$(id).addEventListener("input",earn));earn();
+$("wcInput").addEventListener("input",e=>{const t=e.target.value.trim();
+ const words=t?t.split(/\s+/).length:0;
+ $("wcOut").textContent=`${words} words · ${t.length} characters · ${Math.max(0,Math.round(words/150*10)/10)} min read / speak`});
+function palette(){const base=Math.floor(Math.random()*360);
+ $("palette").innerHTML=[0,1,2,3,4].map(i=>{const c=`hsl(${(base+i*42)%360} ${62+i*6}% ${34+i*11}%)`;
+  return `<div style="background:${c};color:${i>2?"#111":"#fff"}">${c}</div>`}).join("")}
+$("palGen").onclick=palette;palette();
+$("pwGen").onclick=()=>{const chars="ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnpqrstuvwxyz23456789!@#$%";
+ let pw="";const buf=new Uint32Array(16);crypto.getRandomValues(buf);
+ buf.forEach(n=>pw+=chars[n%chars.length]);$("pwOut").value=pw;copyText(pw)};
+
+/* ---------- init ---------- */
+renderPanel();renderTimeline();renderProps();fitStage();renderStage();
+setTimeout(fitStage,120);
+</script>
+</body>
+</html>
