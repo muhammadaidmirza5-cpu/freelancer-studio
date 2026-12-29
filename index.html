@@ -79,7 +79,7 @@ input[type=range]{width:100%;accent-color:var(--acc)}input[type=color]{width:44p
 .props{width:272px;flex:none;background:var(--panel);border-left:1px solid var(--line);overflow-y:auto;padding:14px}
 .props h3{margin:0 0 2px;font-size:15px}.props .sub{color:var(--mut);font-size:12px;margin:0 0 8px}
 .propRow{display:flex;justify-content:space-between;font-size:12.5px;font-weight:700;color:var(--mut);margin-top:12px}.propRow output{color:#fff}
-.timeline{flex:none;height:256px;background:#101218;border-top:1px solid var(--line);display:flex;flex-direction:column}
+.timeline{flex:none;height:274px;background:#101218;border-top:1px solid var(--line);display:flex;flex-direction:column}
 .tlTools{display:flex;align-items:center;gap:6px;padding:6px 12px;border-bottom:1px solid var(--line);flex-wrap:wrap}
 .tlTools button{padding:9px 12px;border-radius:8px;background:var(--panel2);border:1px solid var(--line);font-size:12px;font-weight:700}
 .tlTools .sp{flex:1}.tlTools label{font-size:12px;color:var(--mut);font-weight:700}
@@ -121,9 +121,9 @@ input[type=range]{width:100%;accent-color:var(--acc)}input[type=color]{width:44p
 .toolGrid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:8px}
 @media(max-width:900px){.toolGrid{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:560px){.toolGrid{grid-template-columns:1fr}}
-.toolCard{display:flex;flex-direction:column;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:22px;text-align:left;transition:.2s}
+.toolCard{position:relative;display:flex;flex-direction:column;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:22px;text-align:left;transition:.2s}
 .toolCard.featured{border-color:var(--acc);background:#0f1b1a}
-.toolCard .badge{align-self:flex-start;background:var(--acc);color:#03211d;font-size:11px;font-weight:900;letter-spacing:.06em;text-transform:uppercase;border-radius:99px;padding:3px 9px;margin-bottom:12px}
+.toolCard .badge{position:absolute;top:16px;right:16px;background:var(--acc);color:#03211d;font-size:11px;font-weight:900;letter-spacing:.06em;text-transform:uppercase;border-radius:99px;padding:3px 9px;}
 .toolCard:hover{border-color:#465069;transform:translateY(-2px)}
 .toolCard .ic{width:52px;height:52px;border-radius:14px;display:grid;place-items:center;margin-bottom:14px;background:#12312e;color:var(--acc)}
 .toolCard .ic svg{width:26px;height:26px}
