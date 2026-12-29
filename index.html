@@ -4,7 +4,7 @@
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"/>
 <meta name="color-scheme" content="dark"/>
-<link rel="icon" href="data:,"/>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2300d9c5'/%3E%3Cpath d='M26 18l20 11-20 11z' fill='%2303211d'/%3E%3Cpath d='M20 46q12 8 24 0' stroke='%2303211d' stroke-width='4' fill='none' stroke-linecap='round'/%3E%3C/svg%3E"/>
 <title>Freelancer Studio — Free Video Editor, Design & AI Tools for Freelancers</title>
 <meta name="description" content="Freelancer Studio is a free all-in-one workspace for freelancers: professional video editor with templates, filters and auto captions, design editor, AI chat, AI image and AI video tools, invoice maker and client tools."/>
 <meta property="og:title" content="Freelancer Studio"/>
@@ -13,23 +13,25 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800;900&family=Sora:wght@600;700;800&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box}html,body{margin:0;height:100%}body{font-family:Manrope,system-ui,sans-serif;background:#0b0c10;color:#f2f4f8;overflow:hidden}
-button,input,select,textarea{font:inherit}button{cursor:pointer;border:0;color:inherit;background:none;min-height:36px}
+button,input,select,textarea{font:inherit}button{cursor:pointer;border:0;color:inherit;background:none;min-height:40px}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px;border-radius:6px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 ::-webkit-scrollbar{width:8px;height:8px}::-webkit-scrollbar-thumb{background:#343945;border-radius:99px}
 :root{--bg:#0b0c10;--panel:#14161d;--panel2:#1b1e27;--line:#262b38;--mut:#98a2b3;--acc:#00d9c5;--acc2:#7c5cff;--pink:#ff4d7e;--amber:#ffb020}
 .view{display:none;height:100dvh}.view.active{display:flex;flex-direction:column}
 /* ===== EDITOR ===== */
 .topbar{height:54px;flex:none;display:flex;align-items:center;gap:10px;padding:0 12px;background:#101218;border-bottom:1px solid var(--line);z-index:30}
 .logo{display:flex;align-items:center;gap:9px;font-family:Sora;font-weight:800;letter-spacing:-.02em;white-space:nowrap}
-.logoMark{width:30px;height:30px;border-radius:9px;background:linear-gradient(135deg,var(--acc),var(--acc2));display:grid;place-items:center;font-size:16px;color:#04110f}
+.logoMark{width:34px;height:34px;border-radius:10px;background:var(--acc);display:grid;place-items:center;font-size:17px;color:#03211d;flex:none}
 .projName{background:transparent;border:1px solid transparent;color:#dbe2ef;border-radius:8px;padding:6px 8px;width:150px;font-weight:700}
-.projName:hover,.projName:focus{border-color:var(--line);background:var(--panel2);outline:none}
-.topSpacer{flex:1}.topBtn{padding:7px 12px;border-radius:9px;background:var(--panel2);border:1px solid var(--line);font-weight:700;font-size:13px}
-.topBtn:hover{border-color:#3a4256}.exportBtn{background:var(--acc);color:#03211d;padding:8px 20px;border-radius:9px;font-weight:900}
+.projName:hover,.projName:focus{border-color:var(--line);background:var(--panel2)}
+.topSpacer{flex:1}.topBtn{padding:10px 14px;border-radius:9px;background:var(--panel2);border:1px solid var(--line);font-weight:700;font-size:13px}
+.topBtn:hover{border-color:#3a4256}.topBtn.on{background:#12312e;border-color:var(--acc);color:var(--acc)}.exportBtn{background:var(--acc);color:#03211d;padding:8px 20px;border-radius:9px;font-weight:900}
 .ratioSel{background:var(--panel2);color:#fff;border:1px solid var(--line);border-radius:9px;padding:7px}
 .work{flex:1;display:flex;min-height:0}
 .rail{width:76px;flex:none;background:#101218;border-right:1px solid var(--line);display:flex;flex-direction:column;overflow-y:auto;padding:6px 4px;gap:2px}
-.rail button{display:flex;flex-direction:column;align-items:center;gap:3px;padding:9px 2px;border-radius:10px;font-size:10.5px;font-weight:700;color:var(--mut)}
-.rail button span{font-size:19px;line-height:1}.rail button:hover{background:var(--panel2);color:#fff}
+.rail button{display:flex;flex-direction:column;align-items:center;gap:4px;padding:10px 2px;border-radius:10px;font-size:11px;min-height:52px;font-weight:700;color:var(--mut)}
+.rail button span{display:grid;place-items:center;line-height:0}.rail button svg{width:20px;height:20px}.rail button:hover{background:var(--panel2);color:#fff}
 .rail button.on{background:#12312e;color:var(--acc)}
 .panel{width:300px;flex:none;background:var(--panel);border-right:1px solid var(--line);overflow-y:auto;padding:14px}
 .panel h3{margin:0 0 4px;font-size:16px}.panel .sub{color:var(--mut);font-size:12.5px;margin:0 0 14px;line-height:1.45}
@@ -49,7 +51,7 @@ input[type=text],input[type=number],textarea,select.inp{width:100%;background:#0
 textarea{resize:vertical;min-height:76px}label.lab{display:block;font-size:12px;font-weight:700;color:var(--mut);margin:12px 0 6px}
 input[type=range]{width:100%;accent-color:var(--acc)}input[type=color]{width:44px;height:36px;border:0;background:none;padding:0}
 .row{display:flex;gap:8px;align-items:center}.row>*{flex:1}.chips{display:flex;flex-wrap:wrap;gap:7px}
-.chip{padding:7px 11px;border-radius:99px;background:var(--panel2);border:1px solid var(--line);font-size:12.5px;font-weight:700}
+.chip{padding:9px 13px;min-height:40px;border-radius:99px;background:var(--panel2);border:1px solid var(--line);font-size:12.5px;font-weight:700}
 .chip.on{background:var(--acc);color:#03211d;border-color:var(--acc)}
 .stageWrap{flex:1;min-width:0;display:flex;flex-direction:column;background:radial-gradient(900px 500px at 50% 0%,#171b28,#0b0c10)}
 .stageArea{flex:1;display:grid;place-items:center;padding:16px;min-height:0}
@@ -77,16 +79,16 @@ input[type=range]{width:100%;accent-color:var(--acc)}input[type=color]{width:44p
 .props{width:272px;flex:none;background:var(--panel);border-left:1px solid var(--line);overflow-y:auto;padding:14px}
 .props h3{margin:0 0 2px;font-size:15px}.props .sub{color:var(--mut);font-size:12px;margin:0 0 8px}
 .propRow{display:flex;justify-content:space-between;font-size:12.5px;font-weight:700;color:var(--mut);margin-top:12px}.propRow output{color:#fff}
-.timeline{flex:none;height:218px;background:#101218;border-top:1px solid var(--line);display:flex;flex-direction:column}
+.timeline{flex:none;height:256px;background:#101218;border-top:1px solid var(--line);display:flex;flex-direction:column}
 .tlTools{display:flex;align-items:center;gap:6px;padding:6px 12px;border-bottom:1px solid var(--line);flex-wrap:wrap}
-.tlTools button{padding:6px 10px;border-radius:8px;background:var(--panel2);border:1px solid var(--line);font-size:12px;font-weight:700}
+.tlTools button{padding:9px 12px;border-radius:8px;background:var(--panel2);border:1px solid var(--line);font-size:12px;font-weight:700}
 .tlTools .sp{flex:1}.tlTools label{font-size:12px;color:var(--mut);font-weight:700}
 .tlBody{flex:1;overflow:auto;position:relative}
 .tlInner{position:relative;min-width:100%;padding:8px 0 12px 92px}
-.ruler{position:relative;height:20px;color:#6b768c;font-size:10px;border-bottom:1px solid var(--line)}
+.ruler{position:relative;height:20px;color:#8b95a9;font-size:10.5px;border-bottom:1px solid var(--line)}
 .ruler span{position:absolute;transform:translateX(-50%)}
-.track{position:relative;height:44px;margin-top:6px;background:#151822;border-radius:8px}
-.track.audio{height:36px}.track.mini{height:30px}
+.track{position:relative;height:40px;margin-top:6px;background:#151822;border-radius:8px}
+.track.audio{height:32px}.track.mini{height:27px}
 .trackLab{position:absolute;left:-92px;top:0;width:84px;height:100%;display:flex;align-items:center;gap:6px;font-size:11.5px;font-weight:800;color:var(--mut);padding-left:10px}
 .clip{position:absolute;top:4px;bottom:4px;border-radius:8px;background:linear-gradient(135deg,#155e63,#0d3f57);border:1.5px solid #2b7f8c;padding:5px 8px;font-size:11px;font-weight:800;overflow:hidden;white-space:nowrap;cursor:pointer;min-width:34px}
 .clip.sel{border-color:var(--acc);box-shadow:0 0 0 1.5px var(--acc)}
@@ -107,18 +109,25 @@ input[type=range]{width:100%;accent-color:var(--acc)}input[type=color]{width:44p
 .toast{position:fixed;left:50%;bottom:calc(24px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));transform:translateX(-50%) translateY(80px);background:#1e2432;border:1px solid #39415a;color:#fff;padding:11px 18px;border-radius:12px;font-weight:700;font-size:13.5px;z-index:200;transition:.3s;max-width:92vw;text-align:center}
 .toast.show{transform:translateX(-50%)}
 /* ===== APP PAGES ===== */
-.page{flex:1;overflow-y:auto;background:radial-gradient(1000px 500px at 80% -10%,#1b2340,#0b0c10 60%)}
+.page{flex:1;overflow-y:auto;background:radial-gradient(1000px 500px at 85% -10%,#10201e,#0b0c10 60%)}
 .wrap{max-width:1180px;margin:0 auto;padding:28px 20px 70px}
 .hero h1{font-family:Sora;font-size:clamp(30px,5vw,52px);margin:8px 0 10px;letter-spacing:-.03em;line-height:1.05}
-.hero p{color:var(--mut);font-size:16px;max-width:640px;line-height:1.6}
-.stats{display:flex;gap:12px;flex-wrap:wrap;margin:22px 0}
-.stat{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px 20px;min-width:150px}
-.stat b{font-family:Sora;font-size:26px;display:block}.stat span{color:var(--mut);font-size:12.5px;font-weight:700}
-.toolGrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px;margin-top:8px}
-.toolCard{background:linear-gradient(160deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:20px;padding:22px;text-align:left;transition:.2s}
+.hero p{color:var(--mut);font-size:16px;max-width:760px;line-height:1.6}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:22px 0}
+.stat{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px 20px}
+.stat b{font-family:Sora;font-size:19px;display:block}.stat span{color:var(--mut);font-size:12.5px;font-weight:700}
+.activity{color:var(--mut);font-size:13px;font-weight:700;margin:-8px 0 18px;display:none}
+@media(max-width:760px){.stats{grid-template-columns:1fr}}
+.toolGrid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:8px}
+@media(max-width:900px){.toolGrid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){.toolGrid{grid-template-columns:1fr}}
+.toolCard{display:flex;flex-direction:column;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:22px;text-align:left;transition:.2s}
+.toolCard.featured{border-color:var(--acc);background:#0f1b1a}
+.toolCard .badge{align-self:flex-start;background:var(--acc);color:#03211d;font-size:11px;font-weight:900;letter-spacing:.06em;text-transform:uppercase;border-radius:99px;padding:3px 9px;margin-bottom:12px}
 .toolCard:hover{border-color:#465069;transform:translateY(-2px)}
-.toolCard .ic{width:52px;height:52px;border-radius:15px;display:grid;place-items:center;font-size:25px;margin-bottom:14px}
-.toolCard h3{margin:0 0 6px;font-size:18px}.toolCard p{color:var(--mut);font-size:13.5px;line-height:1.55;margin:0 0 14px}
+.toolCard .ic{width:52px;height:52px;border-radius:14px;display:grid;place-items:center;margin-bottom:14px;background:#12312e;color:var(--acc)}
+.toolCard .ic svg{width:26px;height:26px}
+.toolCard h3{margin:0 0 6px;font-size:18px}.toolCard p{color:var(--mut);font-size:13.5px;line-height:1.55;margin:0 0 14px;flex:1}
 .toolCard .open{color:var(--acc);font-weight:800;font-size:13.5px}
 .pageHead{display:flex;align-items:center;gap:14px;flex-wrap:wrap}.pageHead h1{font-family:Sora;font-size:clamp(24px,4vw,36px);margin:0;letter-spacing:-.02em}
 .backBtn{padding:8px 14px;border-radius:10px;background:var(--panel2);border:1px solid var(--line);font-weight:800}
@@ -136,7 +145,7 @@ canvas.art{width:100%;border-radius:14px;border:1px solid var(--line);background
 .gallery figcaption{font-size:12px;color:var(--mut);margin-top:5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .sceneList{display:flex;flex-direction:column;gap:10px;margin-top:14px}
 .scene{display:flex;gap:12px;background:var(--panel2);border:1px solid var(--line);border-radius:14px;padding:13px}
-.scene .n{width:34px;height:34px;flex:none;border-radius:10px;background:var(--acc2);display:grid;place-items:center;font-weight:900}
+.scene .n{width:34px;height:34px;flex:none;border-radius:10px;background:#12312e;color:var(--acc);display:grid;place-items:center;font-weight:900}
 .scene b{display:block}.scene p{margin:3px 0 0}
 .taskRow{display:flex;gap:9px;align-items:center;background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-bottom:8px;font-size:14px}
 .taskRow.done span{text-decoration:line-through;color:var(--mut)}
@@ -147,7 +156,7 @@ canvas.art{width:100%;border-radius:14px;border:1px solid var(--line);background
  .topbar{height:50px;padding:0 8px;gap:6px}.projName{display:none}.logo{font-size:0;gap:0}.topBtn{padding:7px 9px;font-size:12px}#thumbBtn{display:none}.ratioSel{width:92px;padding:7px 4px;font-size:12px}.exportBtn{padding:8px 14px}
  .work{flex-direction:column}.stageWrap{order:1;flex:none;height:44dvh}.panel{order:2;width:100%;flex:1;border-right:0;border-top:1px solid var(--line);padding:12px}
  .rail{order:3;width:100%;flex-direction:row;flex-wrap:wrap;overflow:visible;border-right:0;border-top:1px solid var(--line);padding:4px}
- .rail button{flex:1 1 13%;padding:6px 1px;font-size:9.5px}.rail button span{font-size:17px}
+ .rail button{flex:1 1 13%;padding:7px 1px;font-size:10px;min-height:48px}.rail button svg{width:18px;height:18px}
  .timeline{height:168px}.tlInner{padding-left:64px}.trackLab{left:-64px;width:58px;font-size:10px;padding-left:4px}
  .split{grid-template-columns:1fr}.stageArea{padding:8px}.transport{padding:4px 10px}
 }
@@ -171,13 +180,12 @@ canvas.art{width:100%;border-radius:14px;border:1px solid var(--line);background
   </div>
 
   <nav aria-label="All tools" style="display:flex;gap:8px;flex-wrap:wrap;padding:8px 12px;background:#0e1016;border-bottom:1px solid var(--line)">
-    <button class="topBtn" data-go="home">⌂ Dashboard</button>
-    <button class="topBtn" data-go="editor">🎬 Video Editor</button>
-    <button class="topBtn" data-go="design">🎨 Design Editor</button>
-    <button class="topBtn" data-go="chat">💬 AI Chat</button>
-    <button class="topBtn" data-go="image">🖼 AI Image</button>
-    <button class="topBtn" data-go="videomaker">🎥 AI Video Maker</button>
-    <button class="topBtn" data-go="tools">🧾 Client Tools</button>
+    <button class="topBtn on" data-go="editor" aria-current="page">Video Editor</button>
+    <button class="topBtn" data-go="design">Design Editor</button>
+    <button class="topBtn" data-go="chat">AI Chat</button>
+    <button class="topBtn" data-go="image">AI Image</button>
+    <button class="topBtn" data-go="videomaker">AI Video Maker</button>
+    <button class="topBtn" data-go="tools">Client Tools</button>
   </nav>
 
   <div class="work">
@@ -203,7 +211,7 @@ canvas.art{width:100%;border-radius:14px;border:1px solid var(--line);background
         <button class="playBtn" id="playBtn" aria-label="Play or pause">▶</button>
         <span class="timeLab"><b id="curTime">0:00.0</b> / <span id="totTime">0:00.0</span></span>
         <input type="range" id="seek" min="0" max="1000" value="0" style="flex:1" aria-label="Seek"/>
-        <button class="topBtn" id="muteBtn">🔊</button>
+        <button class="topBtn" id="muteBtn" aria-label="Mute or unmute">Sound</button>
       </div>
     </div>
 
@@ -213,9 +221,9 @@ canvas.art{width:100%;border-radius:14px;border:1px solid var(--line);background
   <div class="timeline">
     <div class="tlTools">
       <button id="splitBtn">✂ Split</button><button id="dupBtn">⧉ Duplicate</button>
-      <button id="delBtn">🗑 Delete</button><button id="undoBtn">↩ Undo</button>
+      <button id="delBtn">Delete</button><button id="undoBtn">↩ Undo</button>
       <span class="sp"></span>
-      <label>Timeline zoom</label><input type="range" id="tlZoom" min="30" max="160" value="70" style="width:110px"/>
+      <label for="tlZoom">Timeline zoom</label><input type="range" id="tlZoom" min="30" max="160" value="70" style="width:110px"/>
     </div>
     <div class="tlBody" id="tlBody"><div class="tlInner" id="tlInner"></div></div>
   </div>
@@ -230,10 +238,11 @@ canvas.art{width:100%;border-radius:14px;border:1px solid var(--line);background
     <p>Edit videos like a pro, design thumbnails and posts, write proposals and scripts, create images and video ideas, and run your client work — all in your browser, on any device.</p>
   </div>
   <div class="stats">
-    <div class="stat"><b id="statChats">0</b><span>AI Chats</span></div>
-    <div class="stat"><b id="statImages">0</b><span>AI Images</span></div>
-    <div class="stat"><b id="statTasks">0</b><span>Open Tasks</span></div>
+    <div class="stat"><b>6 tools, one place</b><span>Video, design, AI and client work together</span></div>
+    <div class="stat"><b>No sign-up</b><span>Open a tool and start working</span></div>
+    <div class="stat"><b>Runs in your browser</b><span>Works on phone, tablet and computer</span></div>
   </div>
+  <p class="activity" id="activityLine"></p>
   <div class="toolGrid" id="toolGrid"></div>
   <p style="color:var(--mut);font-size:13px;margin-top:26px">All tools are together here. Tap any tool to open it, and use the Dashboard button to come back.</p>
  </div></div>
@@ -271,7 +280,7 @@ canvas.art{width:100%;border-radius:14px;border:1px solid var(--line);background
       <label class="lab">Text colour</label><input type="color" id="dColor" value="#ffffff"/>
       <label class="lab">Headline size</label><input type="range" id="dSize" min="40" max="150" value="92"/>
       <label class="lab">Your photo (optional)</label>
-      <div class="uploadBox" id="dUpload"><span style="font-size:26px">🖼</span><b>Add a photo</b><small>It appears on the right side</small></div>
+      <div class="uploadBox" id="dUpload"><b>Add a photo</b><small>It appears on the right side</small></div>
       <input type="file" id="dFile" accept="image/*" hidden/>
       <h4 style="color:var(--mut);font-size:12px;text-transform:uppercase;letter-spacing:.08em">Shapes</h4>
       <div class="chips" id="dShapes"></div>
@@ -292,7 +301,7 @@ canvas.art{width:100%;border-radius:14px;border:1px solid var(--line);background
       <textarea id="imgPrompt" placeholder="e.g. A creator filming in a neon city studio at sunset">A creator filming in a neon city studio at sunset</textarea>
       <label class="lab">Style</label><div class="chips" id="imgStyles"></div>
       <label class="lab">Shape</label><div class="chips" id="imgShapes"></div>
-      <button class="btn block" id="imgGen" style="margin-top:18px">✨ Generate image</button>
+      <button class="btn block" id="imgGen" style="margin-top:18px">Generate image</button>
       <button class="btn ghost block" id="imgDownload" style="margin-top:9px">Download PNG</button>
       <p>Every prompt creates a unique artwork in your browser — great for covers, backgrounds and post visuals.</p>
     </div>
@@ -313,7 +322,7 @@ canvas.art{width:100%;border-radius:14px;border:1px solid var(--line);background
       <textarea id="vmIdea" placeholder="e.g. A small dog learns to swim for the first time">A small dog learns to swim for the first time</textarea>
       <label class="lab">Style</label><div class="chips" id="vmStyles"></div>
       <label class="lab">Length</label><div class="chips" id="vmLens"></div>
-      <button class="btn block" id="vmGen" style="margin-top:18px">🎬 Create storyboard</button>
+      <button class="btn block" id="vmGen" style="margin-top:18px">Create storyboard</button>
       <button class="btn ghost block" id="vmPlay" style="margin-top:9px">▶ Play animated preview</button>
       <button class="btn ghost block" id="vmSend" style="margin-top:9px">Send script to Video Editor captions</button>
     </div>
@@ -330,7 +339,7 @@ canvas.art{width:100%;border-radius:14px;border:1px solid var(--line);background
  <div class="page"><div class="wrap">
   <div class="pageHead"><button class="backBtn" data-go="home">← Dashboard</button><h1>Client Tools</h1></div>
   <div class="split" style="grid-template-columns:1fr 1fr">
-    <div class="box"><h3>🧾 Invoice maker</h3>
+    <div class="box"><h3>Invoice maker</h3>
       <label class="lab">Your name</label><input type="text" id="invFrom" placeholder="Your name"/>
       <label class="lab">Client name</label><input type="text" id="invTo" placeholder="Client name"/>
       <label class="lab">Service</label><input type="text" id="invService" value="Video editing — 10 short videos"/>
@@ -341,19 +350,19 @@ canvas.art{width:100%;border-radius:14px;border:1px solid var(--line);background
       <button class="btn ghost block" id="invCopy">Copy invoice</button>
     </div>
     <div>
-      <div class="box"><h3>💰 Earnings calculator</h3>
+      <div class="box"><h3>Earnings calculator</h3>
         <div class="row"><div><label class="lab">Price per job ($)</label><input type="number" id="earnPrice" value="50"/></div>
         <div><label class="lab">Jobs per week</label><input type="number" id="earnJobs" value="6"/></div></div>
         <div class="bigOut" id="earnOut">$1,300 / month</div><p id="earnYear"></p>
       </div>
-      <div class="box" style="margin-top:18px"><h3>✅ Tasks &amp; orders</h3>
+      <div class="box" style="margin-top:18px"><h3>Tasks &amp; orders</h3>
         <div class="row"><input type="text" id="taskInput" placeholder="New task, e.g. Edit client reel #3"/><button class="btn" id="taskAdd" style="flex:none">Add</button></div>
         <div id="taskList" style="margin-top:12px"></div>
       </div>
-      <div class="box" style="margin-top:18px"><h3>✍️ Word counter</h3>
+      <div class="box" style="margin-top:18px"><h3>Word counter</h3>
         <textarea id="wcInput" placeholder="Paste your script or proposal…"></textarea><p id="wcOut">0 words · 0 characters · 0 min read</p>
       </div>
-      <div class="box" style="margin-top:18px"><h3>🎨 Colour palette &amp; password</h3>
+      <div class="box" style="margin-top:18px"><h3>Colour palette &amp; password</h3>
         <button class="btn ghost" id="palGen">New palette</button>
         <div class="palette" id="palette"></div>
         <div class="row" style="margin-top:14px"><input type="text" id="pwOut" readonly placeholder="Strong password"/><button class="btn ghost" id="pwGen" style="flex:none">Generate</button></div>
@@ -392,20 +401,43 @@ function download(url,name){const a=document.createElement("a");a.href=url;a.dow
 const stats={chats:0,images:0};
 function show(view){
   $$(".view").forEach(v=>v.classList.toggle("active",v.id==="view-"+view));
-  if(view==="home"){$("statChats").textContent=stats.chats;$("statImages").textContent=stats.images;$("statTasks").textContent=tasks.filter(t=>!t.done).length}
-  if(view==="editor")requestAnimationFrame(fitStage);
+  if(view==="home"){const open=tasks.filter(t=>!t.done).length,line=$("activityLine");if(stats.chats||stats.images||open){line.style.display="block";line.textContent="Your activity: "+stats.chats+" AI chats \u00b7 "+stats.images+" AI images \u00b7 "+open+" open tasks"}else line.style.display="none"}
+  if(view==="editor")requestAnimationFrame(()=>{fitStage();renderTimeline()});
 }
 document.addEventListener("click",e=>{const g=e.target.closest("[data-go]");if(g)show(g.dataset.go)});
 $("homeBtn").onclick=()=>show("home");
 
+
+/* ---------- icons (inline SVG, one consistent set) ---------- */
+const ICONS={
+ film:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M7 5v14M17 5v14M3 9h4M3 15h4M17 9h4M17 15h4"/>',
+ chat:'<path d="M21 12a8 8 0 0 1-8 8H4l2-3a8 8 0 1 1 15-5z"/><path d="M8.5 11h7M8.5 14h4"/>',
+ pen:'<path d="M12 19l7-7 3 3-7 7-3-3z"/><path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"/><circle cx="11" cy="11" r="2"/>',
+ image:'<rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="1.6"/><path d="M21 15l-5-5-9 9"/>',
+ video:'<rect x="3" y="6" width="13" height="12" rx="2"/><path d="M16 10l5-3v10l-5-3"/>',
+ briefcase:'<rect x="3" y="8" width="18" height="12" rx="2"/><path d="M9 8V6a3 3 0 0 1 3-3v0a3 3 0 0 1 3 3v2M3 13h18"/>',
+ grid:'<rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/>',
+ music:'<path d="M9 18V6l10-2v11"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="15" r="2.5"/>',
+ type:'<path d="M5 6V4h14v2M12 4v16M9 20h6"/>',
+ captions:'<rect x="3" y="6" width="18" height="12" rx="2"/><path d="M7 12h4M13 12h4M7 15.5h7"/>',
+ smile:'<circle cx="12" cy="12" r="9"/><path d="M8.5 14.5q3.5 3 7 0"/><circle cx="9" cy="10" r=".6" fill="currentColor"/><circle cx="15" cy="10" r=".6" fill="currentColor"/>',
+ layers:'<path d="M12 3l9 5-9 5-9-5 9-5z"/><path d="M3 13l9 5 9-5"/>',
+ wand:'<path d="M6 21L21 6l-3-3L3 18l3 3z"/><path d="M14 7l3 3M5 3v2M3 5h2M19 15v2M17 17h2"/>',
+ swap:'<path d="M4 7h13M13 3l4 4-4 4M20 17H7M11 13l-4 4 4 4"/>',
+ sliders:'<path d="M5 7h9M18 7h1M5 17h3M12 17h7"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/>',
+ crop:'<path d="M6 2v14a2 2 0 0 0 2 2h14M2 6h14a2 2 0 0 1 2 2v14"/>',
+ cpu:'<rect x="7" y="7" width="10" height="10" rx="2"/><path d="M10 2v3M14 2v3M10 19v3M14 19v3M2 10h3M2 14h3M19 10h3M19 14h3"/>'
+};
+function icon(name){return `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[name]||""}</svg>`}
+
 const TOOLS=[
- ["editor","🎬","linear-gradient(135deg,#00d9c5,#0d7f8c)","Video Editor","Full-screen pro editor: multi-track timeline, templates, filters, auto captions, music, effects and export."],
- ["chat","💬","linear-gradient(135deg,#7c5cff,#432a8f)","AI Chat","Write winning proposals, video scripts and polite client replies in seconds."],
- ["design","🎨","linear-gradient(135deg,#ff4d7e,#a13d63)","Design Editor","Thumbnails, posts, stories and banners with templates, text, shapes and photos."],
- ["image","🖼","linear-gradient(135deg,#ffb020,#c77400)","AI Image","Turn a prompt into unique artwork for covers, backgrounds and posts."],
- ["videomaker","🤖","linear-gradient(135deg,#38bdf8,#155e8c)","AI Video Maker","Idea in, storyboard out — scenes, captions and a voiceover script, ready to edit."],
- ["tools","🧰","linear-gradient(135deg,#34d399,#14663f)","Client Tools","Invoices, tasks, earnings calculator, word counter, palettes and passwords."]];
-$("toolGrid").innerHTML=TOOLS.map(t=>`<button class="toolCard" data-go="${t[0]}"><span class="ic" style="background:${t[2]}">${t[1]}</span><h3>${t[3]}</h3><p>${t[4]}</p><span class="open">Open ${t[3]} →</span></button>`).join("");
+ ["editor","film","Video Editor","Full-screen pro editor: multi-track timeline, templates, filters, auto captions, music, effects and export.",true],
+ ["chat","chat","AI Chat","Write winning proposals, video scripts and polite client replies in seconds."],
+ ["design","pen","Design Editor","Thumbnails, posts, stories and banners with templates, text, shapes and photos."],
+ ["image","image","AI Image","Turn a prompt into unique artwork for covers, backgrounds and posts."],
+ ["videomaker","video","AI Video Maker","Idea in, storyboard out — scenes, captions and a voiceover script, ready to edit."],
+ ["tools","briefcase","Client Tools","Invoices, tasks, earnings calculator, word counter, palettes and passwords."]];
+$("toolGrid").innerHTML=TOOLS.map(t=>`<button class="toolCard${t[4]?" featured":""}" data-go="${t[0]}">${t[4]?'<span class="badge">Start here</span>':""}<span class="ic">${icon(t[1])}</span><h3>${t[2]}</h3><p>${t[3]}</p><span class="open">Open ${t[2]} →</span></button>`).join("");
 
 /* ================= EDITOR STATE ================= */
 const S={
@@ -438,8 +470,8 @@ const STICKERS=["🔥","❤️","⭐","👍","😂","😱","🎉","💯","👀",
 const TRANSITIONS=["None","Fade","Slide Up","Zoom","Spin","Bounce"];
 const ANIMATIONS=["None","Zoom In","Zoom Out","Fade In","Slide Up","Bounce"];
 const EFFECTS=[["None","none"],["Shake","shake"],["Zoom Pulse","zoom"],["Vignette","vignette"],["Dream Glow","glow"],["Blur Edges","blur"]];
-const RAIL=[["media","🎞","Media"],["templates","🧩","Templates"],["audio","🎵","Audio"],["text","T","Text"],["captions","💬","Captions"],["stickers","😀","Stickers"],["overlay","🪟","Overlay"],["effects","✨","Effects"],["transitions","🔀","Transitions"],["filters","🌈","Filters"],["adjust","🎚","Adjust"],["canvas","🖼","Format"],["ai","🤖","AI Tools"]];
-$("rail").innerHTML=RAIL.map(r=>`<button data-tool="${r[0]}" class="${r[0]==="media"?"on":""}"><span>${r[1]}</span>${r[2]}</button>`).join("");
+const RAIL=[["media","film","Media"],["templates","grid","Templates"],["audio","music","Audio"],["text","type","Text"],["captions","captions","Captions"],["stickers","smile","Stickers"],["overlay","layers","Overlay"],["effects","wand","Effects"],["transitions","swap","Transitions"],["filters","sliders","Filters"],["adjust","sliders","Adjust"],["canvas","crop","Format"],["ai","cpu","AI Tools"]];
+$("rail").innerHTML=RAIL.map(r=>`<button data-tool="${r[0]}" class="${r[0]==="media"?"on":""}" aria-label="${r[2]}"><span>${icon(r[1])}</span>${r[2]}</button>`).join("");
 $("rail").addEventListener("click",e=>{const b=e.target.closest("[data-tool]");if(!b)return;S.tool=b.dataset.tool;$$("#rail button").forEach(x=>x.classList.toggle("on",x===b));renderPanel()});
 
 function clipDur(c){return Math.max(.2,(c.trimEnd-c.trimStart)/(c.speed||1))}
@@ -508,7 +540,7 @@ function renderPanel(){
   <label class="lab">Script</label><textarea id="capScript" placeholder="One line per caption…">${esc(S.capScript)}</textarea>
   <button class="btn block" id="capGen" style="margin-top:10px">✨ Generate captions</button>
   <button class="btn ghost block" id="capLive" style="margin-top:9px">🎙 Live captions (speak now)</button>
-  <button class="btn ghost block" id="capAI" style="margin-top:9px">🤖 Write a script for me</button>
+  <button class="btn ghost block" id="capAI" style="margin-top:9px">Write a script for me</button>
   <h4>Caption style</h4><div class="grid2">${CAP_STYLES.map((c,i)=>`<button class="card ${S.capStyle===i?"on":""}" data-capstyle="${i}"><span style="background:${c[2]};color:${c[1]};padding:3px 8px;border-radius:6px;font-weight:900">Caption</span><small>${c[0]}</small></button>`).join("")}</div>
   <h4>Translate captions</h4><div class="chips">${["English","Urdu (Roman)","Spanish","Arabic"].map((l,i)=>`<button class="chip" data-lang="${i}">${l}</button>`).join("")}</div>
   <p class="sub" id="capStatus" style="margin-top:10px">${S.captions.length?S.captions.length+" captions ready — press play to see them.":""}</p>`;
@@ -586,10 +618,10 @@ function renderPanel(){
   <button class="btn block" id="aiGen" style="margin-top:12px">✨ Generate title pack</button>
   <div id="aiOut" style="margin-top:14px"></div>
   <h4>More AI</h4><div class="grid2">
-   <button class="card" data-go="chat">💬 AI Chat<small>Proposals & scripts</small></button>
-   <button class="card" data-go="image">🖼 AI Image<small>Prompt to artwork</small></button>
-   <button class="card" data-go="videomaker">🎬 AI Video Maker<small>Idea to storyboard</small></button>
-   <button class="card" data-go="design">🎨 Design Editor<small>Thumbnails & posts</small></button></div>`;
+   <button class="card" data-go="chat">AI Chat<small>Proposals & scripts</small></button>
+   <button class="card" data-go="image">AI Image<small>Prompt to artwork</small></button>
+   <button class="card" data-go="videomaker">AI Video Maker<small>Idea to storyboard</small></button>
+   <button class="card" data-go="design">Design Editor<small>Thumbnails & posts</small></button></div>`;
   $("aiGen").onclick=()=>{const topic=$("aiTopic").value.trim()||"my new video";const pack=titlePack(topic);
    $("aiOut").innerHTML=`<div class="box" style="padding:14px"><b>Titles</b><p>${pack.titles.map(esc).join("<br>")}</p><b>Description</b><p>${esc(pack.desc)}</p><b>Hashtags</b><p>${esc(pack.tags)}</p><button class="btn ghost block" id="aiCopy">Copy all</button></div>`;
    $("aiCopy").onclick=()=>copyText(pack.titles.join("\n")+"\n\n"+pack.desc+"\n\n"+pack.tags)};
@@ -630,7 +662,7 @@ function fitStage(){
  let w=maxW,h=w*rh/rw;if(h>maxH){h=maxH;w=h*rw/rh}
  stage.style.width=Math.max(140,w)+"px";stage.style.height=Math.max(140,h)+"px";
 }
-window.addEventListener("resize",fitStage);
+window.addEventListener("resize",()=>{fitStage();if($("view-editor").classList.contains("active"))renderTimeline()});
 function setRatio(r){S.ratio=r;$("ratioSel").value=r;fitStage();if(S.tool==="canvas")renderPanel()}
 $("ratioSel").onchange=e=>setRatio(e.target.value);
 let shownClipId=null,transKey="";
@@ -709,7 +741,7 @@ function pause(){S.playing=false;$("playBtn").textContent="▶";cancelAnimationF
 $("playBtn").onclick=()=>S.playing?pause():play();
 $("seek").addEventListener("input",e=>{seekTo(e.target.value/1000*totalDur())});
 function seekTo(t){S.time=clamp(t,0,totalDur());shownClipId=null;renderStage()}
-$("muteBtn").onclick=()=>{S.muted=!S.muted;$("muteBtn").textContent=S.muted?"🔇":"🔊";renderStage()};
+$("muteBtn").onclick=()=>{S.muted=!S.muted;$("muteBtn").textContent=S.muted?"Muted":"Sound";renderStage()};
 
 /* drag text & sticker on stage */
 function dragEl(el,onMove){el.addEventListener("pointerdown",e=>{e.preventDefault();el.setPointerCapture(e.pointerId);
@@ -722,27 +754,27 @@ dragEl($("stickerEl"),(x,y)=>{S.stickerX=x;S.stickerY=y;renderStage()});
 /* ---------- timeline ---------- */
 function clipStart(c){let acc=0;for(const x of S.clips){if(x===c)return acc;acc+=clipDur(x)}return 0}
 function renderTimeline(){
- const inner=$("tlInner"),total=totalDur(),W=Math.max(total*S.zoom+160,inner.parentElement.clientWidth||600);
+ const inner=$("tlInner"),total=totalDur(),avail=Math.max((inner.parentElement.clientWidth||0)-92,320),W=Math.max(total*S.zoom+160,avail);
  inner.style.width=(92+W)+"px";
  let ruler="";const step=total>60?10:total>25?5:total>12?2:1;
  for(let s=0;s<=total;s+=step)ruler+=`<span style="left:${s*S.zoom}px">${fmt(s)}</span>`;
  const beats=S.musicName?Array.from({length:Math.floor(total/0.5)},(_,i)=>`<i class="beat" style="left:${i*0.5*S.zoom}px"></i>`).join(""):"";
  let acc=0;
  const vClips=S.clips.map(c=>{const left=acc*S.zoom,w=clipDur(c)*S.zoom;acc+=clipDur(c);
-   return `<div class="clip ${c.id===S.sel?"sel":""}" data-clip="${c.id}" style="left:${left}px;width:${w}px" title="${esc(c.name)}"><span class="trim l" data-trim="l"></span>${c.type==="video"?"🎞":"🖼"} ${esc(c.name)} · ${clipDur(c).toFixed(1)}s<span class="trim r" data-trim="r"></span></div>`}).join("");
+   return `<div class="clip ${c.id===S.sel?"sel":""}" data-clip="${c.id}" style="left:${left}px;width:${w}px" title="${esc(c.name)}"><span class="trim l" data-trim="l"></span>${esc(c.name)} · ${clipDur(c).toFixed(1)}s<span class="trim r" data-trim="r"></span></div>`}).join("");
  const textClip=S.text.value?`<div class="clip textClip" style="left:0;width:${total*S.zoom}px">T ${esc(S.text.value.slice(0,40))}</div>`:"";
- const capClip=S.captions.length?`<div class="clip textClip" style="left:0;width:${total*S.zoom}px;background:linear-gradient(135deg,#0d7f8c,#155e63)">💬 ${S.captions.length} captions</div>`:"";
- const overClip=S.overlay?`<div class="clip overClip" style="left:0;width:${total*S.zoom}px">🪟 Overlay</div>`:"";
+ const capClip=S.captions.length?`<div class="clip textClip" style="left:0;width:${total*S.zoom}px;background:linear-gradient(135deg,#0d7f8c,#155e63)">${S.captions.length} captions</div>`:"";
+ const overClip=S.overlay?`<div class="clip overClip" style="left:0;width:${total*S.zoom}px">Overlay</div>`:"";
  const stickerClip=S.sticker?`<div class="clip overClip" style="left:0;width:${total*S.zoom}px">${S.sticker} Sticker</div>`:"";
  const wave=S.musicName?`<div class="wave">${Array.from({length:Math.floor(total*S.zoom/5)},(_,i)=>`<i style="height:${6+Math.abs(Math.sin(i*1.7))*18}px"></i>`).join("")}</div>`:"";
- const audioClip=S.musicName?`<div class="clip audioClip" style="left:0;width:${total*S.zoom}px">🎵 ${esc(S.musicName)} ${wave}</div>`:"";
+ const audioClip=S.musicName?`<div class="clip audioClip" style="left:0;width:${total*S.zoom}px">${esc(S.musicName)} ${wave}</div>`:"";
  inner.innerHTML=`
   <div class="ruler" style="width:${W}px">${ruler}${beats}</div>
-  <div class="track mini" style="width:${W}px"><span class="trackLab">💬 Captions</span>${capClip}</div>
+  <div class="track mini" style="width:${W}px"><span class="trackLab">Captions</span>${capClip}</div>
   <div class="track mini" style="width:${W}px"><span class="trackLab">T Text</span>${textClip}${stickerClip}</div>
-  <div class="track" style="width:${W}px"><span class="trackLab">🎞 Video</span>${vClips||'<span style="position:absolute;left:12px;top:12px;color:#6b768c;font-size:12px;font-weight:700">Upload a clip or pick a template to begin</span>'}</div>
-  <div class="track mini" style="width:${W}px"><span class="trackLab">🪟 Overlay</span>${overClip}</div>
-  <div class="track audio" style="width:${W}px"><span class="trackLab">🎵 Audio</span>${audioClip}</div>
+  <div class="track" style="width:${W}px"><span class="trackLab">Video</span>${vClips||'<span style="position:absolute;left:12px;top:12px;color:#8b95a9;font-size:12px;font-weight:700">Upload a clip or pick a template to begin</span>'}</div>
+  <div class="track mini" style="width:${W}px"><span class="trackLab">Overlay</span>${overClip}</div>
+  <div class="track audio" style="width:${W}px"><span class="trackLab">Audio</span>${audioClip}</div>
   <div class="playhead" id="playhead" style="left:${92+S.time*S.zoom}px"></div>`;
  $$("[data-clip]",inner).forEach(el=>{
    el.addEventListener("pointerdown",e=>{
@@ -775,6 +807,8 @@ $("delBtn").onclick=()=>{const c=selClip();if(!c)return toast("Nothing to delete
 function renderProps(){
  const c=selClip(),p=$("props");
  if(!c){p.innerHTML=`<h3>Properties</h3><p class="sub">Select a clip on the timeline to edit its speed, volume, size and more.</p>
+  <h4 style="color:var(--mut);font-size:12px;text-transform:uppercase;letter-spacing:.08em">Project</h4>
+  <p class="sub">Ratio: ${S.ratio} · Length: ${totalDur().toFixed(1)}s<br>Clips: ${S.clips.length} · Captions: ${S.captions.length}<br>Music: ${S.musicName||"none"} · Filter: ${S.filter}</p>
   <h4 style="color:var(--mut);font-size:12px;text-transform:uppercase;letter-spacing:.08em">Pro tips</h4>
   <p class="sub">• Double-click the timeline to move the playhead<br>• Drag clip edges to trim<br>• Split, duplicate and delete from the timeline toolbar<br>• Export bakes in text, captions, filters and stickers</p>`;return}
  p.innerHTML=`<h3>${esc(c.name)}</h3><p class="sub">${c.type} · ${clipDur(c).toFixed(1)}s on timeline</p>
